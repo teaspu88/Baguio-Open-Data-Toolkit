@@ -238,7 +238,7 @@ footer .up{color:var(--maroon);font-weight:700}
 
 /* ---------- toolkit sections ---------- */
 .gov-band{background:var(--pine);color:#fff;background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.3px);background-size:22px 22px}
-.gov-inner{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding-top:26px;padding-bottom:26px}
+.gov-inner{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding-top:26px;padding-bottom:26px}
 .gov-text{margin:0;font-size:18px;color:#D7E8DF}
 .gov-text b{color:#fff}
 .gov-badges{display:flex;gap:10px}
@@ -265,6 +265,17 @@ footer .up{color:var(--maroon);font-weight:700}
 @media (max-width:900px){.gov-inner,.why-grid,.sdg-grid,.about-grid{grid-template-columns:1fr}.gov-badges{flex-wrap:wrap}}
 .alt .panel .ev{background:#fff;border:1px solid var(--line)}
 
+.jcard{position:relative}
+.restart{position:absolute;top:22px;right:24px;appearance:none;border:1px solid var(--line);background:#fff;color:var(--pine);font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
+.restart:hover{border-color:var(--maroon);color:var(--maroon)}
+@media print{.restart{display:none}}
+.qprog{margin-right:120px}
+
+.startnote{margin-top:24px;border-radius:16px;padding:20px 24px;background:var(--pine);color:#fff;background-image:radial-gradient(rgba(255,255,255,.1) 1.2px,transparent 1.3px);background-size:22px 22px}
+.startnote .kicker{color:#A9CDBD;margin-bottom:6px}
+.startnote p:last-child{margin:0;font-size:17px;max-width:900px}
+@media print{.startnote{background:#fff;color:#1A2622;border:1px solid #D3E0D9}.startnote .kicker{color:#3E8C6F}}
+
 </style>
 </head>
 <body>
@@ -274,11 +285,11 @@ footer .up{color:var(--maroon);font-weight:700}
     <a class="brand" href="#top">Baguio Open Data Model Toolkit<span>.</span></a>
     <ul>
       <li><a class="l" href="#journey">Readiness check</a></li>
-      <li><a class="l" href="#why">Why open data</a></li>
       <li><a class="l" href="#model">The model</a></li>
       <li><a class="l" href="#tiers">Tiers</a></li>
       <li><a class="l" href="#guide">How to</a></li>
       <li><a class="l" href="#toolkit">Templates</a></li>
+      <li><a class="l" href="#why">Why open data</a></li>
       <li><a class="l" href="#about">About</a></li>
     </ul>
   </div>
@@ -293,7 +304,7 @@ footer .up{color:var(--maroon);font-weight:700}
       <a class="btn big" href="#journey" id="cta-start">Start the check</a>
       <a class="btn ghost big" href="#model">See the model</a>
     </div>
-    <p class="small" style="margin-top:18px">About 5 minutes. Nothing you enter leaves your browser.</p>
+    <p class="small" style="margin-top:18px">About 5 minutes. Nothing you enter leaves your browser. New to open data? <a href="#why">See why it matters</a>.</p>
   </div>
   <div class="hero-demo" aria-hidden="true">
     <span class="pill">Example result</span>
@@ -315,7 +326,6 @@ footer .up{color:var(--maroon);font-weight:700}
   <div class="wrap gov-inner">
     <p class="kicker" style="color:#A9CDBD;margin:0">Good governance</p>
     <p class="gov-text">Developed with the City Government of Baguio as part of its commitment to good governance, especially <b>accountability</b> and <b>transparency</b>.</p>
-    <div class="gov-badges"><span>Accountability</span><span>Transparency</span></div>
   </div>
 </div>
 
@@ -329,31 +339,23 @@ footer .up{color:var(--maroon);font-weight:700}
   </div>
 </section>
 
-<section id="why">
-  <div class="wrap">
-    <p class="kicker">Why open data</p>
-    <h2>Evidence that belongs to the public.</h2>
-    <p class="lede">Every LGU already produces evidence: budgets, program results, hazard maps, health counts. Open data makes that evidence usable by residents, by other offices and by the next administration. That is where it meets development and sustainability.</p>
-    <div class="why-grid">
-      <div class="why-card"><span class="why-n">01</span><h3>Accountability and transparency</h3><p>Residents can see how public money is spent and what programs achieved, without filing a request. Leaders are judged on results anyone can check. This supports freedom of information (EO No. 2, s. 2016) and Open Government Partnership commitments.</p></div>
-      <div class="why-card"><span class="why-n">02</span><h3>Continuity across elections</h3><p>Every three years, an election can wipe out what a local government learned. When evidence lives in written rules, named roles and public datasets, and not in one person's computer, programs survive a change of administration.</p></div>
-      <div class="why-card"><span class="why-n">03</span><h3>Inclusive development</h3><p>When evidence stays inside City Hall, the people with the least access to information are left out of planning. Open data gives community groups, universities and barangays the same starting point, so they can take part and hold programs to account.</p></div>
-      <div class="why-card"><span class="why-n">04</span><h3>Resilience and sustainability</h3><p>Floods, water, air and waste do not respect office boundaries or city lines. Shared hazard, environment and planning data lets offices and neighboring LGUs act on the same picture of risk.</p></div>
-    </div>
-    <h3 style="margin-top:64px">Where it meets the Sustainable Development Goals</h3>
-    <p class="small">Targets that open LGU data directly supports, and the data each one needs.</p>
-    <div class="sdg-grid" id="sdgs"></div>
-    <p class="note" style="margin-top:28px">Open data alone does not guarantee equity. Its impact depends on data literacy, trust between the LGU and its residents, and the political will to act on what the data shows. That is why the model pairs publication with stewards, training and a yearly public check.</p>
-  </div>
-</section>
-
-<section class="alt" id="model">
+<section id="model">
   <div class="wrap">
     <p class="kicker">The Baguio Open Data Model</p>
     <h2>Five parts. Five plain questions.</h2>
     <p class="lede">Each part answers one question. Remove any one and the others weaken: a mandate without stewards is ignored, stewards without standards produce unusable files, and a pipeline without proof drifts.</p>
     <div class="model-tabs" role="tablist" id="tabs"></div>
     <div class="panel" id="panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="alt" id="tiers">
+  <div class="wrap">
+    <p class="kicker">Scale it</p>
+    <h2>One model. Three tiers.</h2>
+    <p class="lede">Scale it down to a small municipality. Scale it up to a province or a cluster of cities. The core never changes.</p>
+    <div class="grid3" id="tier-cards"></div>
+    <div class="core"><b>The core in every tier:</b> a written mandate, named stewards, an open license, CSV or JSON, an inventory and a yearly review.</div>
   </div>
 </section>
 
@@ -375,17 +377,7 @@ footer .up{color:var(--maroon);font-weight:700}
   </div>
 </section>
 
-<section class="alt" id="tiers">
-  <div class="wrap">
-    <p class="kicker">Scale it</p>
-    <h2>One model. Three tiers.</h2>
-    <p class="lede">Scale it down to a small municipality. Scale it up to a province or a cluster of cities. The core never changes.</p>
-    <div class="grid3" id="tier-cards"></div>
-    <div class="core"><b>The core in every tier:</b> a written mandate, named stewards, an open license, CSV or JSON, an inventory and a yearly review.</div>
-  </div>
-</section>
-
-<section id="guide">
+<section class="alt" id="guide">
   <div class="wrap">
     <p class="kicker">How to do it</p>
     <h2>Six steps, about a year.</h2>
@@ -394,18 +386,37 @@ footer .up{color:var(--maroon);font-weight:700}
     <h3 style="margin-top:72px">An 85-day starting pathway</h3>
     <p class="small">A sequence, not a list. Cheap fixes come first because they remove the strongest barriers. Owners are given by role, so any LGU can assign its own offices.</p>
     <div style="overflow-x:auto"><table id="t-85"></table></div>
+    <div class="startnote"><p class="kicker">Only the start</p><p>The 85 days are only the start. They put the rules, roles and first fixes in place. An LGU becomes an open data LGU when its offices publish real datasets on a regular schedule, and when a local ordinance makes the rules binding beyond one administration.</p></div>
     <h3 style="margin-top:56px">What to measure</h3>
     <p class="small">Suggested targets. Take your own baseline on day 1 with the staff survey and the portal audit.</p>
     <div style="overflow-x:auto"><table id="t-ind"></table></div>
   </div>
 </section>
 
-<section class="alt" id="toolkit">
+<section id="toolkit">
   <div class="wrap">
     <p class="kicker">Templates</p>
     <h2>Download the toolkit.</h2>
     <p class="lede">Blank templates and checklists for your LGU, as CSV files you can open in any spreadsheet. Free to use and adapt under CC BY 4.0. They contain no LGU data.</p>
     <div class="dl" id="downloads"></div>
+  </div>
+</section>
+
+<section class="alt" id="why">
+  <div class="wrap">
+    <p class="kicker">Why open data &nbsp;|&nbsp; Making the case to your mayor and council</p>
+    <h2>Evidence that belongs to the public.</h2>
+    <p class="lede">Every LGU already produces evidence: budgets, program results, hazard maps, health counts. Open data makes that evidence usable by residents, by other offices and by the next administration. That is where it meets development and sustainability.</p>
+    <div class="why-grid">
+      <div class="why-card"><span class="why-n">01</span><h3>Accountability and transparency</h3><p>Residents can see how public money is spent and what programs achieved, without filing a request. Leaders are judged on results anyone can check. This supports freedom of information (EO No. 2, s. 2016) and Open Government Partnership commitments.</p></div>
+      <div class="why-card"><span class="why-n">02</span><h3>Continuity across elections</h3><p>Every three years, an election can wipe out what a local government learned. When evidence lives in written rules, named roles and public datasets, and not in one person's computer, programs survive a change of administration.</p></div>
+      <div class="why-card"><span class="why-n">03</span><h3>Inclusive development</h3><p>When evidence stays inside City Hall, the people with the least access to information are left out of planning. Open data gives community groups, universities and barangays the same starting point, so they can take part and hold programs to account.</p></div>
+      <div class="why-card"><span class="why-n">04</span><h3>Resilience and sustainability</h3><p>Floods, water, air and waste do not respect office boundaries or city lines. Shared hazard, environment and planning data lets offices and neighboring LGUs act on the same picture of risk.</p></div>
+    </div>
+    <h3 style="margin-top:64px">Where it meets the Sustainable Development Goals</h3>
+    <p class="small">Targets that open LGU data directly supports, and the data each one needs.</p>
+    <div class="sdg-grid" id="sdgs"></div>
+    <p class="note" style="margin-top:28px">Open data alone does not guarantee equity. Its impact depends on data literacy, trust between the LGU and its residents, and the political will to act on what the data shows. That is why the model pairs publication with stewards, training and a yearly public check.</p>
   </div>
 </section>
 
@@ -758,6 +769,19 @@ window.BAGUIO.journey = {
   }
   function shareURL() { return location.href.split("#")[0] + encode(); }
 
+  /* ---------- start over ---------- */
+  function restart() {
+    state = { step: 1, q: 0, name: "", type: null, portal: null, offices: null, answers: Q.map(function () { return null; }) };
+    try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ }
+    go(1);
+  }
+  function addRestart() {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "restart"; b.textContent = "Start over";
+    b.addEventListener("click", restart);
+    card.appendChild(b);
+  }
+
   /* ---------- rendering ---------- */
   function go(step) {
     state.step = step; render();
@@ -797,7 +821,7 @@ window.BAGUIO.journey = {
   function question() {
     var i = state.q, q = Q[i], done = state.answers.filter(function (a) { return a !== null; }).length;
     card.innerHTML =
-      '<div class="qhead"><span>Question ' + (i + 1) + " of 10</span><span>" + esc(q.c) + "</span></div>" +
+      '<div class="qhead"><span>Question ' + (i + 1) + " of 10</span></div>" +
       '<div class="qprog"><i style="width:' + (done / 10 * 100) + '%"></i></div>' +
       '<p class="kicker">' + esc(q.c) + '</p><p class="qtext">' + esc(q.q) + "</p>" +
       '<div class="answers">' + q.o.map(function (o, v) { return '<button type="button" class="answer" data-v="' + v + '" aria-pressed="' + (state.answers[i] === v) + '"><span class="sc">' + v + "</span>" + esc(o) + "</button>"; }).join("") + "</div>" +
@@ -817,6 +841,7 @@ window.BAGUIO.journey = {
     });
     card.querySelector("#j-back").addEventListener("click", function () { if (i === 0) go(1); else { state.q = i - 1; question(); } });
     var r = card.querySelector("#j-result"); if (r) r.addEventListener("click", function () { go(3); });
+    addRestart();
   }
 
   function result() {
@@ -842,6 +867,7 @@ window.BAGUIO.journey = {
       '<div class="jnav"><button type="button" class="btn ghost" id="j-redo">Change answers</button><button type="button" class="btn big" id="j-plan">See my plan</button></div>';
     card.querySelector("#j-redo").addEventListener("click", function () { state.q = 0; go(2); });
     card.querySelector("#j-plan").addEventListener("click", function () { go(4); });
+    addRestart();
   }
 
   function buildActions() {
@@ -871,6 +897,7 @@ window.BAGUIO.journey = {
             return '<div class="act"><span class="tag' + (a.weak ? " weak" : "") + '">' + esc(a.c) + "</span><p>" + esc(a.text) + '</p><div class="meta">Use: ' + esc(a.tool) + " &nbsp;|&nbsp; " + esc(a.cost) + "</div></div>";
           }).join("") : '<div class="empty">Nothing needed here. You already have this in place.</div>') + "</div>";
       }).join("") + "</div>" +
+      '<div class="startnote"><p class="kicker">Only the start</p><p>The 85 days are only the start. They put the rules, roles and first fixes in place. An LGU becomes an open data LGU when its offices publish real datasets on a regular schedule, and when a local ordinance makes the rules binding beyond one administration.</p></div>' +
       '<div class="plan-extra">' +
       '<div class="box"><p class="kicker">For ' + TIER[tier].short + " LGUs</p><ul>" + J.tierExtras[tier].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
       '<div class="box"><p class="kicker">Datasets to start with</p><ul>' + J.priorityDatasets.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul><p class="small" style="margin:10px 0 0">Also common: ' + esc(J.moreDatasets.join(", ")) + ".</p></div>" +
@@ -885,6 +912,7 @@ window.BAGUIO.journey = {
       '<div class="jnav no-print"><button type="button" class="btn ghost" id="j-back">Back to result</button><button type="button" class="btn big" id="j-take">Take it with you</button></div>';
     card.querySelector("#j-back").addEventListener("click", function () { go(3); });
     card.querySelector("#j-take").addEventListener("click", function () { go(5); });
+    addRestart();
   }
 
   function takeAway() {
@@ -901,11 +929,7 @@ window.BAGUIO.journey = {
       '<div id="j-printable" style="display:none">' + planHTML(true) + "</div>" +
       '<div class="jnav"><button type="button" class="btn ghost" id="j-back">Back to plan</button><button type="button" class="btn ghost" id="j-restart">Start over</button></div>';
     card.querySelector("#j-back").addEventListener("click", function () { go(4); });
-    card.querySelector("#j-restart").addEventListener("click", function () {
-      state = { step: 1, q: 0, name: "", type: null, portal: null, offices: null, answers: Q.map(function () { return null; }) };
-      try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ }
-      go(1);
-    });
+    card.querySelector("#j-restart").addEventListener("click", restart);
     card.querySelector("#j-copy").addEventListener("click", function () {
       var inp = card.querySelector("#j-url"), msg = card.querySelector("#j-copied");
       var fallback = function () { inp.select(); try { document.execCommand("copy"); msg.textContent = "Link copied."; } catch (e) { msg.textContent = "Select the link and copy it."; } };
