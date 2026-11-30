@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baguio Open Data Model Toolkit</title>
+<meta name="description" content="A free toolkit for Philippine LGUs: check your open data readiness, get a step-by-step plan, and use the templates of the Baguio Open Data Model.">
+<style>
+:root{
+  --pine:#1E4D40; --forest:#2F6B58; --leaf:#3E8C6F; --sage:#A9CDBD; --mist:#EAF3EE;
+  --sky:#5FA7BF; --skyt:#E4F1F5; --ink:#1A2622; --grey:#5E6B66; --line:#D3E0D9;
+  --maroon:#7B1113; --white:#fff;
+  --radius:18px; --max:1180px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:var(--leaf)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+.brand{font-weight:700;color:var(--pine);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--maroon)}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto}
+.nav a.l{color:var(--grey);text-decoration:none;font-size:14px;white-space:nowrap}
+.nav a.l:hover{color:var(--pine)}
+/* sections */
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--mist);border-bottom:none}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--leaf);margin:0 0 12px}
+h1{font-size:clamp(44px,7vw,84px);line-height:1.02;letter-spacing:-.035em;margin:0 0 20px;color:var(--pine)}
+h1 em{font-style:normal;color:var(--leaf)}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.06;letter-spacing:-.03em;margin:0 0 16px;color:var(--pine)}
+h3{font-size:22px;letter-spacing:-.01em;margin:0 0 6px;color:var(--pine)}
+.lede{font-size:clamp(18px,2vw,22px);color:var(--grey);max-width:760px;margin:0 0 36px}
+.muted{color:var(--grey)}
+.small{font-size:13px;color:var(--grey)}
+/* hero */
+.hero{padding:120px 0 96px}
+.hero .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.fact{padding:28px 24px 0 0}
+.fact + .fact{padding-left:24px;border-left:1px solid var(--line)}
+.fact b{display:block;font-size:clamp(48px,6vw,76px);line-height:1;letter-spacing:-.04em;color:var(--pine)}
+.fact span{color:var(--grey)}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 12px;border-radius:999px;background:var(--mist);color:var(--pine)}
+.pill.up{background:var(--maroon);color:#fff}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:8px 0 48px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.alt .kpi{border-color:transparent}
+.kpi b{display:block;font-size:44px;letter-spacing:-.03em;line-height:1.05;color:var(--pine)}
+.kpi b.m{color:var(--maroon)} .kpi b.s{color:var(--sky)}
+.kpi span{font-size:14px;color:var(--grey)}
+/* grid & cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border-radius:var(--radius);padding:28px;border:1px solid var(--line)}
+.alt .card{border-color:transparent}
+.card h3{margin-bottom:4px}
+.chart{width:100%;height:auto;display:block;margin-top:12px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+/* gap */
+.gap{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+.bigbar{margin:22px 0}
+.bigbar .row{display:flex;align-items:baseline;gap:18px}
+.bigbar .num{font-size:72px;font-weight:700;letter-spacing:-.04em;line-height:1;min-width:110px}
+.track{height:10px;background:var(--mist);border-radius:99px;overflow:hidden;margin-top:10px}
+.track i{display:block;height:100%;border-radius:99px}
+.gapnum{font-size:clamp(96px,12vw,150px);font-weight:700;color:var(--maroon);letter-spacing:-.05em;line-height:.9}
+/* model */
+.model-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px}
+.tab{appearance:none;border:1px solid var(--line);background:#fff;border-radius:16px;padding:18px 14px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:all .2s}
+.tab:hover{border-color:var(--sage)}
+.tab[aria-selected="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.tab[aria-selected="true"] .q{color:var(--sage)}
+.tab .n{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--leaf)}
+.tab[aria-selected="true"] .n{color:var(--sage)}
+.tab .t{display:block;font-size:20px;font-weight:700;margin:4px 0}
+.tab .q{font-size:13px;color:var(--grey)}
+.panel{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.panel .ev{background:var(--mist);border-radius:var(--radius);padding:28px}
+.panel .ev .kicker{color:var(--maroon)}
+.speed{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--leaf)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.b{font-weight:600;color:var(--pine)}
+.status{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.status.no{background:#F6E7E7;color:var(--maroon)} .status.yes{background:var(--mist);color:var(--pine)}
+/* tracker */
+.track-list{list-style:none;margin:0;padding:0}
+.track-list li{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.track-list input{width:22px;height:22px;accent-color:var(--leaf);margin-top:2px;flex:none}
+.score-ring{font-size:64px;font-weight:700;letter-spacing:-.04em;color:var(--pine);line-height:1}
+/* tiers */
+.tier{position:relative}
+.tier .lab{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.tier h3{font-size:32px;margin:6px 0 4px}
+.tier ul{padding-left:18px;margin:14px 0}
+.tier li{margin:4px 0}
+.tier .plat{font-size:14px;font-weight:600}
+.tier .here{position:absolute;top:24px;right:24px}
+.core{margin-top:24px;padding:18px 22px;border-radius:14px;background:#fff;color:var(--pine)}
+.alt .core{background:#fff}
+/* readiness */
+.q-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.q-item p{margin:0 0 10px;font-weight:600}
+.q-item .c{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);font-weight:700}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts label{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;background:#fff}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts input:checked + span{color:#fff}
+.opts label:has(input:checked){background:var(--pine);border-color:var(--pine);color:#fff}
+.opts input:focus-visible + span{outline:2px solid var(--sky);outline-offset:4px}
+.result{position:sticky;top:84px}
+.result .score{font-size:96px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--pine)}
+.bands{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:18px 0 6px}
+.bands i{display:block;height:100%}
+.marker{position:relative;height:16px}
+.marker b{position:absolute;top:0;width:2px;height:16px;background:var(--maroon);transition:left .3s}
+.btn{appearance:none;border:none;background:var(--pine);color:#fff;font:inherit;font-weight:600;padding:12px 18px;border-radius:999px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pine);border:1px solid var(--line)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;counter-reset:s}
+.step{border-top:2px solid var(--sage);padding-top:16px}
+.step:nth-child(4){border-color:var(--maroon)}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+.step:nth-child(4) .n{background:var(--maroon)}
+.step b{display:block;color:var(--pine);font-size:18px}
+.step .w{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf)}
+.step p{font-size:14px;color:var(--grey);margin:8px 0 0}
+/* downloads */
+.dl{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px}
+.dl a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.dl a:hover b{color:var(--leaf)}
+.dl b{color:var(--pine)}
+.dl span{font-size:13px;color:var(--grey)}
+footer{padding:56px 0 72px;color:var(--grey);font-size:14px}
+footer .up{color:var(--maroon);font-weight:700}
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)} .grid2,.grid3,.gap,.panel{grid-template-columns:1fr}
+  .model-tabs{grid-template-columns:repeat(2,1fr)} .steps{grid-template-columns:repeat(2,1fr)} .dl{grid-template-columns:1fr}
+  .hero .facts{grid-template-columns:1fr} .fact + .fact{border-left:none;padding-left:0}
+  .nav ul{display:none} section{padding:72px 0} .result{position:static}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- readiness journey ---------- */
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn.big{padding:16px 26px;font-size:17px;text-decoration:none;display:inline-block}
+.btn.ghost.big{background:#fff}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.maroon{background:var(--maroon)}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none;margin:0 0 24px;padding:0;counter-reset:st}
+.stepper li{counter-increment:st;font-size:13px;font-weight:600;color:var(--grey);padding-top:12px;border-top:3px solid var(--line)}
+.stepper li::before{content:counter(st) "  ";color:var(--sage);font-weight:700}
+.stepper li.done{border-color:var(--leaf);color:var(--pine)}
+.stepper li.now{border-color:var(--maroon);color:var(--pine)}
+.stepper li.now::before{color:var(--maroon)}
+.jcard{padding:40px;min-height:420px;box-shadow:0 20px 60px -30px rgba(30,77,64,.35)}
+.disclaimer{margin-top:16px;max-width:760px}
+.field{margin:0 0 28px}
+.field > label,.field > .lab{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);margin-bottom:10px}
+.field input[type=text]{width:100%;max-width:520px;font:inherit;font-size:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;outline:none}
+.field input[type=text]:focus{border-color:var(--leaf);box-shadow:0 0 0 4px var(--mist)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{appearance:none;font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--sage)}
+.chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.opt-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt-card{appearance:none;font:inherit;text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:18px;cursor:pointer;transition:all .15s}
+.opt-card b{display:block;color:var(--pine);font-size:17px}
+.opt-card span{font-size:13px;color:var(--grey)}
+.opt-card:hover{border-color:var(--sage)}
+.opt-card[aria-pressed="true"]{border-color:var(--pine);box-shadow:inset 0 0 0 2px var(--pine);background:var(--mist)}
+.jnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.qprog{height:6px;background:var(--mist);border-radius:99px;overflow:hidden;margin:6px 0 28px}
+.qprog i{display:block;height:100%;background:var(--leaf);transition:width .3s}
+.qhead{display:flex;justify-content:space-between;font-size:13px;color:var(--grey)}
+.qtext{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.02em;color:var(--pine);font-weight:700;margin:6px 0 28px;max-width:820px}
+.answers{display:grid;gap:12px;max-width:640px}
+.answer{appearance:none;font:inherit;display:flex;align-items:center;gap:16px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:18px 20px;cursor:pointer;font-size:17px;transition:all .15s}
+.answer:hover{border-color:var(--sage);background:#FBFDFC}
+.answer .sc{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--pine);font-weight:700;flex:none}
+.answer[aria-pressed="true"]{border-color:var(--pine);background:var(--mist)}
+.answer[aria-pressed="true"] .sc{background:var(--pine);color:#fff}
+.res-top{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.tierbig{font-size:clamp(44px,6vw,72px);line-height:1;letter-spacing:-.04em;font-weight:700;margin:6px 0 10px}
+.note{background:var(--mist);border-radius:14px;padding:16px 18px;font-size:15px;margin-top:16px;color:var(--ink)}
+.parts{display:grid;gap:14px}
+.part-row{display:grid;grid-template-columns:110px 1fr 44px;gap:12px;align-items:center;font-size:15px}
+.part-row b{color:var(--pine)}
+.part-row .bar{height:12px;background:var(--mist);border-radius:99px;overflow:hidden}
+.part-row .bar i{display:block;height:100%;border-radius:99px}
+.part-row.weak b{color:var(--maroon)}
+.flag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--maroon);color:#fff;border-radius:99px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+.bench{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+.bench ul{margin:8px 0 0;padding-left:18px;color:var(--grey)}
+.plan-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.fixfirst{background:var(--maroon);color:#fff;border-radius:16px;padding:20px 22px;margin:20px 0 32px}
+.fixfirst .kicker{color:#F3D9DA;margin-bottom:6px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bucket h4{margin:0;font-size:15px;color:var(--pine)}
+.bucket .bn{font-size:12px;color:var(--grey);margin-bottom:12px}
+.act{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;font-size:14px}
+.act .tag{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf)}
+.act .tag.weak{color:var(--maroon)}
+.act p{margin:6px 0 8px;color:var(--ink)}
+.act .meta{font-size:12px;color:var(--grey)}
+.empty{font-size:13px;color:var(--grey);border:1px dashed var(--line);border-radius:14px;padding:14px}
+.plan-extra{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.plan-extra .box{background:var(--mist);border-radius:16px;padding:20px}
+.plan-extra ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.share{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.share input{flex:1;min-width:240px;font:inherit;font-size:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--grey)}
+.print-only{display:none}
+@media (max-width:900px){
+  .stepper{grid-template-columns:repeat(5,1fr)} .stepper li{font-size:0} .stepper li::before{font-size:13px}
+  .opt-cards,.res-top,.timeline,.plan-extra{grid-template-columns:1fr} .jcard{padding:24px}
+}
+@media print{
+  body *{visibility:hidden}
+  #jcard, #jcard *{visibility:visible}
+  #jcard{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:none;padding:0}
+  .no-print{display:none!important}
+  .print-only{display:block}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .act,.box,.fixfirst{break-inside:avoid}
+}
+
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero-demo{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 30px 80px -40px rgba(30,77,64,.45);transform:rotate(1.2deg)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-demo{transform:none}}
+
+/* ---------- toolkit sections ---------- */
+.gov-band{background:var(--pine);color:#fff;background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.3px);background-size:22px 22px}
+.gov-inner{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding-top:26px;padding-bottom:26px}
+.gov-text{margin:0;font-size:18px;color:#D7E8DF}
+.gov-text b{color:#fff}
+.gov-badges{display:flex;gap:10px}
+.gov-badges span{background:var(--maroon);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 18px 50px -36px rgba(30,77,64,.5)}
+.why-card:first-child{background:var(--pine);border-color:var(--pine)}
+.why-card:first-child h3,.why-card:first-child p{color:#fff}
+.why-card:first-child .why-n{color:#A9CDBD}
+.why-n{font-size:40px;font-weight:700;color:var(--sage);letter-spacing:-.03em;line-height:1}
+.why-card h3{margin:14px 0 10px}
+.why-card p{color:var(--grey);font-size:15px;margin:0}
+.sdg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.sdg{background:var(--mist);border-radius:16px;padding:18px}
+.sdg-t{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--leaf);padding:3px 9px;border-radius:99px}
+.sdg b{display:block;color:var(--pine);margin:10px 0 6px;font-size:16px}
+.sdg p{margin:0 0 8px;font-size:14px}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.about-card{box-shadow:0 20px 60px -36px rgba(30,77,64,.5)}
+.tpart{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf)}
+.dl a{align-items:center}
+.dl a span:not(.tpart):not(.dlbtn){display:inline-block;margin-top:2px}
+.dlbtn{flex:none;font-size:13px;font-weight:700;color:var(--pine)!important;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
+@media (max-width:900px){.gov-inner,.why-grid,.sdg-grid,.about-grid{grid-template-columns:1fr}.gov-badges{flex-wrap:wrap}}
+.alt .panel .ev{background:#fff;border:1px solid var(--line)}
+
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Baguio Open Data Model Toolkit<span>.</span></a>
+    <ul>
+      <li><a class="l" href="#journey">Readiness check</a></li>
+      <li><a class="l" href="#why">Why open data</a></li>
+      <li><a class="l" href="#model">The model</a></li>
+      <li><a class="l" href="#tiers">Tiers</a></li>
+      <li><a class="l" href="#guide">How to</a></li>
+      <li><a class="l" href="#toolkit">Templates</a></li>
+      <li><a class="l" href="#about">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid"><div>
+    <p class="kicker">Baguio Open Data Model Toolkit &nbsp;|&nbsp; For Philippine LGUs</p>
+    <h1 style="font-size:clamp(40px,5.4vw,70px)">Is your LGU ready<br><em>for open data?</em></h1>
+    <p class="lede">Answer ten questions and get your starting tier, the part to fix first, and a step-by-step plan for your city, municipality or province. Then use the free templates to do it.</p>
+    <div class="cta-row">
+      <a class="btn big" href="#journey" id="cta-start">Start the check</a>
+      <a class="btn ghost big" href="#model">See the model</a>
+    </div>
+    <p class="small" style="margin-top:18px">About 5 minutes. Nothing you enter leaves your browser.</p>
+  </div>
+  <div class="hero-demo" aria-hidden="true">
+    <span class="pill">Example result</span>
+    <p class="small" style="margin:18px 0 0">Your starting point</p>
+    <div class="tierbig" style="color:#3E8C6F;font-size:44px">Tier 2, Standard</div>
+    <div class="parts" style="margin-top:22px">
+      <div class="part-row"><b>Mandate</b><div class="bar"><i style="width:75%;background:#1E4D40"></i></div><span>3 / 4</span></div>
+      <div class="part-row"><b>Stewards</b><div class="bar"><i style="width:50%;background:#5FA7BF"></i></div><span>2 / 4</span></div>
+      <div class="part-row weak"><b>Standards</b><div class="bar"><i style="width:25%;background:#7B1113"></i></div><span>1 / 4</span></div>
+      <div class="part-row"><b>Pipeline</b><div class="bar"><i style="width:50%;background:#5FA7BF"></i></div><span>2 / 4</span></div>
+      <div class="part-row"><b>Proof</b><div class="bar"><i style="width:50%;background:#5FA7BF"></i></div><span>2 / 4</span></div>
+    </div>
+    <div class="fixfirst" style="margin:22px 0 0;padding:16px 18px"><p class="kicker">Fix first: Standards</p><b>Put a CC BY 4.0 license on every dataset. This week, no cost.</b></div>
+  </div>
+  </div>
+</header>
+
+<div class="gov-band">
+  <div class="wrap gov-inner">
+    <p class="kicker" style="color:#A9CDBD;margin:0">Good governance</p>
+    <p class="gov-text">Developed with the City Government of Baguio as part of its commitment to good governance, especially <b>accountability</b> and <b>transparency</b>.</p>
+    <div class="gov-badges"><span>Accountability</span><span>Transparency</span></div>
+  </div>
+</div>
+
+<section class="alt" id="journey">
+  <div class="wrap">
+    <ol class="stepper" id="stepper" aria-label="Progress">
+      <li>About your LGU</li><li>Ten questions</li><li>Your result</li><li>Your plan</li><li>Take it with you</li>
+    </ol>
+    <div class="card jcard" id="jcard" aria-live="polite"></div>
+    <p class="small disclaimer">This is a self-check, not a certification. The ten questions were built for the Baguio Open Data Model and have not yet been tested in another LGU.</p>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <p class="kicker">Why open data</p>
+    <h2>Evidence that belongs to the public.</h2>
+    <p class="lede">Every LGU already produces evidence: budgets, program results, hazard maps, health counts. Open data makes that evidence usable by residents, by other offices and by the next administration. That is where it meets development and sustainability.</p>
+    <div class="why-grid">
+      <div class="why-card"><span class="why-n">01</span><h3>Accountability and transparency</h3><p>Residents can see how public money is spent and what programs achieved, without filing a request. Leaders are judged on results anyone can check. This supports freedom of information (EO No. 2, s. 2016) and Open Government Partnership commitments.</p></div>
+      <div class="why-card"><span class="why-n">02</span><h3>Continuity across elections</h3><p>Every three years, an election can wipe out what a local government learned. When evidence lives in written rules, named roles and public datasets, and not in one person's computer, programs survive a change of administration.</p></div>
+      <div class="why-card"><span class="why-n">03</span><h3>Inclusive development</h3><p>When evidence stays inside City Hall, the people with the least access to information are left out of planning. Open data gives community groups, universities and barangays the same starting point, so they can take part and hold programs to account.</p></div>
+      <div class="why-card"><span class="why-n">04</span><h3>Resilience and sustainability</h3><p>Floods, water, air and waste do not respect office boundaries or city lines. Shared hazard, environment and planning data lets offices and neighboring LGUs act on the same picture of risk.</p></div>
+    </div>
+    <h3 style="margin-top:64px">Where it meets the Sustainable Development Goals</h3>
+    <p class="small">Targets that open LGU data directly supports, and the data each one needs.</p>
+    <div class="sdg-grid" id="sdgs"></div>
+    <p class="note" style="margin-top:28px">Open data alone does not guarantee equity. Its impact depends on data literacy, trust between the LGU and its residents, and the political will to act on what the data shows. That is why the model pairs publication with stewards, training and a yearly public check.</p>
+  </div>
+</section>
+
+<section class="alt" id="model">
+  <div class="wrap">
+    <p class="kicker">The Baguio Open Data Model</p>
+    <h2>Five parts. Five plain questions.</h2>
+    <p class="lede">Each part answers one question. Remove any one and the others weaken: a mandate without stewards is ignored, stewards without standards produce unusable files, and a pipeline without proof drifts.</p>
+    <div class="model-tabs" role="tablist" id="tabs"></div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section id="tracker">
+  <div class="wrap">
+    <p class="kicker">Standards in practice</p>
+    <h2>The seven portal requirements.</h2>
+    <p class="lede">What an outsider should be able to do with your data. Tick each one your portal or data page meets. Your ticks stay in this browser only.</p>
+    <div class="grid2" style="grid-template-columns:2fr 1fr;align-items:start">
+      <div class="card"><ul class="track-list" id="req"></ul></div>
+      <div class="card result">
+        <p class="kicker">Requirements met</p>
+        <div class="score-ring"><span id="req-n">0</span><span class="muted" style="font-size:32px"> of 7</span></div>
+        <div class="track" style="margin:18px 0 10px"><i id="req-bar" style="width:0;background:var(--leaf)"></i></div>
+        <p class="small">Suggested targets: 4 to 5 of 7 after 85 days, 6 to 7 of 7 after 18 months.</p>
+        <button class="btn ghost" id="req-reset" type="button">Clear ticks</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="tiers">
+  <div class="wrap">
+    <p class="kicker">Scale it</p>
+    <h2>One model. Three tiers.</h2>
+    <p class="lede">Scale it down to a small municipality. Scale it up to a province or a cluster of cities. The core never changes.</p>
+    <div class="grid3" id="tier-cards"></div>
+    <div class="core"><b>The core in every tier:</b> a written mandate, named stewards, an open license, CSV or JSON, an inventory and a yearly review.</div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <p class="kicker">How to do it</p>
+    <h2>Six steps, about a year.</h2>
+    <p class="lede">How any LGU can adopt the model, using the templates below.</p>
+    <div class="steps" id="steps"></div>
+    <h3 style="margin-top:72px">An 85-day starting pathway</h3>
+    <p class="small">A sequence, not a list. Cheap fixes come first because they remove the strongest barriers. Owners are given by role, so any LGU can assign its own offices.</p>
+    <div style="overflow-x:auto"><table id="t-85"></table></div>
+    <h3 style="margin-top:56px">What to measure</h3>
+    <p class="small">Suggested targets. Take your own baseline on day 1 with the staff survey and the portal audit.</p>
+    <div style="overflow-x:auto"><table id="t-ind"></table></div>
+  </div>
+</section>
+
+<section class="alt" id="toolkit">
+  <div class="wrap">
+    <p class="kicker">Templates</p>
+    <h2>Download the toolkit.</h2>
+    <p class="lede">Blank templates and checklists for your LGU, as CSV files you can open in any spreadsheet. Free to use and adapt under CC BY 4.0. They contain no LGU data.</p>
+    <div class="dl" id="downloads"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <p class="kicker">About the toolkit</p>
+      <h2>Born in Baguio. Built for every LGU.</h2>
+      <p class="lede" style="margin-bottom:20px">The Baguio Open Data Model was co-developed with the City Government of Baguio in a 2026 field study, as part of the city's commitment to good governance, especially accountability and transparency. The city tested the model by updating its own open data portal and dashboards.</p>
+      <p>This toolkit shares the model, not the city's data. Anyone can use it to start their own LGU's open data journey.</p>
+    </div>
+    <div class="card about-card">
+      <p class="kicker" style="color:var(--maroon)">The study</p>
+      <p style="margin:0 0 14px"><b style="color:var(--pine)">The Baguio Model: Co-Developing Open Data Governance for LGUs</b><br><span class="muted">Anna Katrina Aspuria, Master in Social Development and Sustainability.</span></p>
+      <p style="margin:0 0 14px">The study's findings, including the staff survey and portal audit results, are not published on this site. They may be requested from the researcher through the Department of Social Development Services, College of Human Ecology, <b style="color:var(--maroon)">University of the Philippines Los Ba&ntilde;os</b>.</p>
+      <p class="small" style="margin:0"><b>Cite as:</b> Aspuria, A. K. (2026). <i>The Baguio Model: Co-Developing Open Data Governance for LGUs</i> [SDS 298 Field Study]. University of the Philippines Los Ba&ntilde;os.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Baguio Open Data Model Toolkit &nbsp;|&nbsp; Developed with the City Government of Baguio</p>
+    <p>A self-check and toolkit, not a certification. Content: CC BY 4.0. Code: MIT.</p>
+  </div>
+</footer>
+
+<script>
+/* Baguio Open Data Model Toolkit
+   The model comes from: Aspuria, A. K. (2026). The Baguio Model: Co-Developing Open Data Governance
+   for LGUs. SDS 298 Field Study, University of the Philippines Los Banos, with the City Government of Baguio.
+   This file holds the toolkit only. It contains no data from the study; the study's findings can be
+   requested from the researcher through UP Los Banos. Content licensed CC BY 4.0. */
+window.BAGUIO = {
+  components: [
+    { id: "mandate", name: "Mandate", q: "Who requires it, and for how long?",
+      what: "A ladder: the mayor signs a one-page Guidance Note on day 1, an executive order follows within 3 months, and a local ordinance within 12 months, before the next election. Open by default for every office, including externally funded projects.",
+      signs: "Sharing depends on who is in office. When leadership or priorities change, open data quietly stops.",
+      instruments: "Guidance Note; executive order; ordinance outline", speed: "Slow part: holds the rule through an election" },
+    { id: "stewards", name: "Stewards", q: "Who is responsible?",
+      what: "A named steward and alternate in every office, an Open Data Champion (usually the administrator), a small governance council that meets quarterly, a portal operator and the legal office as adviser. Half-day practical training and a written handover within 5 working days.",
+      signs: "No one is named to fix access or format problems, and knowledge leaves when a staff member is reassigned.",
+      instruments: "Steward designation letter; handover protocol", speed: "Slow part: keeps knowledge in roles, not people" },
+    { id: "standards", name: "Standards", q: "What counts as open data?",
+      what: "Three data classes (open, restricted, confidential), CC BY 4.0, CSV or JSON, a minimum DCAT-based metadata record, and seven portal requirements. Counts that identify no one are open; table cells under five cases are combined or withheld.",
+      signs: "Files are PDFs, nothing carries a license, and aggregate counts are held back out of fear of the Data Privacy Act.",
+      instruments: "Format and metadata standard; privacy check; dataset inventory", speed: "Medium part: keeps data usable as programs start" },
+    { id: "pipeline", name: "Pipeline", q: "How does data reach the public?",
+      what: "Seven steps: inventory, classify, prepare, submit (by day 14), publish (by day 30), respond to requests (within 5 working days), update. A five-gate Viability Checklist sits in front of every new program and funded project.",
+      signs: "Data reaches the public only when someone remembers. Results of funded projects stay inside reports.",
+      instruments: "Data-Sharing SOP; request log; Viability Checklist", speed: "Fast part: moves each program's data out" },
+    { id: "proof", name: "Proof", q: "How do we know it works?",
+      what: "Two lenses every year: a short staff survey of what offices believe, and an outside audit of what the public can actually find, download and reuse. A quarterly scorecard, published.",
+      signs: "Offices feel ready, but no one has checked what an outsider can actually reach.",
+      instruments: "Staff survey; portal audit; scorecard", speed: "Learning part: shows what survived and what to adjust" }
+  ],
+  requirements: [
+    { n: 1, criterion: "Open license", standard: "CC BY 4.0 shown on every dataset page and in its metadata", owner: "Portal operator", day: "7" },
+    { n: 2, criterion: "Machine-readable download", standard: "Every open dataset downloadable in full as CSV (UTF-8) or JSON; PDF only as a companion", owner: "Portal operator and stewards", day: "21" },
+    { n: 3, criterion: "Free access", standard: "No login or request for open data; a web request form for restricted data", owner: "Portal operator", day: "21" },
+    { n: 4, criterion: "Metadata", standard: "A minimum DCAT-based record on every dataset", owner: "Stewards and portal operator", day: "56" },
+    { n: 5, criterion: "Stable, searchable addresses", standard: "A permanent web address per dataset, pages readable by search engines, a published sitemap", owner: "Portal operator", day: "14" },
+    { n: 6, criterion: "Several offices contribute", standard: "At least three offices publishing by day 85, eight by month 18", owner: "Stewards", day: "85" },
+    { n: 7, criterion: "Outcome data", standard: "Each funded program publishes outcome indicators, not only activity counts", owner: "Program stewards", day: "Per project" }
+  ],
+  tiers: [
+    { tier: "Tier 1", name: "Starter", who: "Municipalities with small teams and no portal",
+      must: ["Guidance Note signed by the mayor", "One steward per office", "10 priority datasets in CSV", "CC BY 4.0 statement", "Yearly self-check"],
+      platform: "Spreadsheet files on a web page or the national portal" },
+    { tier: "Tier 2", name: "Standard", who: "Cities and larger municipalities with a portal",
+      must: ["Everything in Tier 1", "Governance council", "SOP and Viability Checklist", "Metadata record on every dataset", "Executive order, then ordinance"],
+      platform: "Portal with stable web addresses and search indexing" },
+    { tier: "Tier 3", name: "Advanced", who: "Large cities, provinces and city clusters",
+      must: ["Everything in Tier 2", "APIs and automatic updates", "Listing on data.gov.ph", "Shared standards with neighbors", "Public use tracking"],
+      platform: "Federated portals and live data feeds" }
+  ],
+  readiness: [
+    { c: "Mandate", q: "Is there a written instruction from the mayor or governor on open data?", o: ["None", "Verbal or informal", "Written memo, order or ordinance"] },
+    { c: "Mandate", q: "Does it cover externally funded projects?", o: ["No", "Partly", "Yes"] },
+    { c: "Stewards", q: "Does each office have a data steward named in writing?", o: ["None", "Some offices", "All, with alternates"] },
+    { c: "Stewards", q: "Have staff who handle data had practical training in the past 12 months?", o: ["None", "Some", "Most"] },
+    { c: "Standards", q: "Is published data licensed for reuse?", o: ["No license", "Some datasets", "All datasets"] },
+    { c: "Standards", q: "Can the main datasets be downloaded as CSV or JSON?", o: ["No", "Some", "Most"] },
+    { c: "Pipeline", q: "Is there a written procedure with time limits for publishing and for answering requests?", o: ["No", "Informal", "Written and used"] },
+    { c: "Pipeline", q: "Must new projects show a data plan before approval?", o: ["No", "Sometimes", "Always"] },
+    { c: "Proof", q: "Has the LGU measured its open data performance in the past year?", o: ["No", "Informally", "Yes, with a method"] },
+    { c: "Proof", q: "Are the results shown publicly?", o: ["No", "Shared internally", "Published"] }
+  ],
+  replication: [
+    { step: "Diagnose", when: "Weeks 1 to 4", what: "Run the staff survey, the 7-point portal audit and short interviews with the offices that hold key data." },
+    { step: "Prioritize", when: "Week 5", what: "Score the five parts, find where data is held but not shared, and list what helps and what blocks." },
+    { step: "Adapt", when: "Weeks 6 to 7", what: "Fill in local office names, laws, formats and council members in the templates." },
+    { step: "Endorse", when: "Week 8", what: "The mayor signs the Guidance Note. Stewards are named in writing." },
+    { step: "Quick wins", when: "Weeks 9 to 20", what: "License, readable formats, a request form and the first priority datasets." },
+    { step: "Embed", when: "Months 6 to 12", what: "Move from executive order to ordinance. Re-score every year and publish the result." }
+  ],
+  pathway85: [
+    { days: "1 to 7", action: "CC BY 4.0 license on all published datasets", who: "Portal operator", addresses: "Requirement 1" },
+    { days: "1 to 14", action: "Make the portal or data page readable by search engines", who: "Portal operator", addresses: "Requirement 5" },
+    { days: "1 to 14", action: "Designate stewards and alternates in all offices", who: "Department heads, administrator", addresses: "Stewards" },
+    { days: "7 to 21", action: "CSV export of the budget and other core datasets", who: "Portal operator and stewards", addresses: "Requirement 2" },
+    { days: "7 to 21", action: "Data request form on the portal", who: "Portal operator", addresses: "Requirement 3" },
+    { days: "14 to 28", action: "Viability Checklist adopted for new projects", who: "Planning office", addresses: "Pipeline gate" },
+    { days: "14 to 28", action: "Half-day CSV sprint for stewards", who: "All offices", addresses: "Training" },
+    { days: "21 to 35", action: "Legal circular on aggregate data under RA 10173", who: "Legal office", addresses: "Standards" },
+    { days: "28 to 49", action: "First SOP pilot with one high-value office, such as disaster risk", who: "Pilot office and portal operator", addresses: "Requirements 6, 7" },
+    { days: "35 to 63", action: "Environment readings and aggregate health data published", who: "Environment and health offices, legal", addresses: "Requirement 7" },
+    { days: "42 to 56", action: "Metadata record on every dataset", who: "All offices, portal operator", addresses: "Requirement 4" },
+    { days: "49 to 70", action: "Social indicators by barangay published", who: "Planning office", addresses: "Requirement 7" },
+    { days: "56 to 77", action: "Datasets listed on data.gov.ph", who: "Portal operator", addresses: "Requirement 4" },
+    { days: "63 to 70", action: "Mayor's endorsement of the SOP", who: "Mayor, all offices", addresses: "Mandate" },
+    { days: "77 to 85", action: "SOP finalized and signed", who: "Administrator", addresses: "Mandate" },
+    { days: "85", action: "First re-score against the day 1 baseline", who: "Governance council", addresses: "Proof" }
+  ],
+  indicators: [
+    { indicator: "Portal criteria fully met (of 7)", d85: "4 to 5", m18: "6 to 7" },
+    { indicator: "Portal audit score (0 to 100)", d85: "45 to 50", m18: "55 or more" },
+    { indicator: "Gap between staff survey and portal audit", d85: "Under 15 points", m18: "Under 10 points" },
+    { indicator: "Datasets with an open license", d85: "100%", m18: "100%" },
+    { indicator: "Offices contributing data", d85: "3 to 5", m18: "8 or more" },
+    { indicator: "Portal pages found by search engines", d85: "100%", m18: "100%" },
+    { indicator: "Offices with a steward named in writing", d85: "100%", m18: "100%" },
+    { indicator: "Staff who handle data with no training", d85: "Under 10%", m18: "0%" },
+    { indicator: "Funded programs with outcome data published", d85: "30 to 40%", m18: "60% or more" },
+    { indicator: "SGLG open data indicator", d85: "Partial", m18: "Full" }
+  ],
+  sdgs: [
+    { t: "1.3", name: "Social protection", how: "Target programs and check whether they reached households.", data: "Social indicators by barangay" },
+    { t: "3.3, 3.d", name: "Health security", how: "Early warning and outbreak monitoring with aggregate counts.", data: "Aggregate health counts, water and air quality" },
+    { t: "10.3", name: "Equal opportunity", how: "Residents can check whether programs reached them, without a formal request.", data: "Program beneficiaries, in aggregate" },
+    { t: "11.5, 11.b", name: "Disaster risk and resilience", how: "Hazard, sensor and planning data used together.", data: "Hazard and risk by barangay, land use" },
+    { t: "13.1", name: "Climate resilience", how: "Citizen-level monitoring of environmental trends.", data: "Air and water readings, environment programs" },
+    { t: "16.6, 16.10", name: "Accountable institutions and public access to information", how: "Budgets and procurement visible without a request.", data: "Budget execution, procurement, ordinances" },
+    { t: "17.18", name: "Data availability", how: "Local data flows into national systems.", data: "Datasets listed on data.gov.ph" }
+  ],
+  templates: [
+    { file: "dataset_inventory_template.csv", title: "Dataset inventory", part: "Standards", desc: "One row per dataset: owner, steward, format, class, update frequency, target publication date." },
+    { file: "metadata_record_template.csv", title: "Metadata record (DCAT minimum)", part: "Standards", desc: "The fields every published dataset should carry, with what to enter." },
+    { file: "format_standard.csv", title: "Format standard", part: "Standards", desc: "Rules for files, dates, numbers, places (PSGC), file names and versions." },
+    { file: "privacy_check.csv", title: "Privacy check before release", part: "Standards", desc: "Five questions under RA 10173 before any dataset is submitted." },
+    { file: "portal_requirements_checklist.csv", title: "Seven portal requirements", part: "Standards", desc: "The requirements, the standard for each, the owner and a target day." },
+    { file: "data_request_log_template.csv", title: "Data request log", part: "Pipeline", desc: "Track restricted-data requests and answer within 5 working days." },
+    { file: "viability_checklist.csv", title: "Sustainability Viability Checklist", part: "Pipeline", desc: "Five gates before a new program or funded project is approved, and the decision rule." },
+    { file: "steward_handover_checklist.csv", title: "Steward handover checklist", part: "Stewards", desc: "What a departing steward passes on within 5 working days." },
+    { file: "readiness_check.csv", title: "Ten-question readiness check", part: "Proof", desc: "The self-check on this page, with scoring." },
+    { file: "action_library.csv", title: "Plan action library", part: "All parts", desc: "The action each question triggers when it scores 0 or 1." },
+    { file: "starting_pathway_85_day.csv", title: "85-day starting pathway", part: "All parts", desc: "A sequence of first actions, with owners by role." },
+    { file: "targets.csv", title: "What to measure", part: "Proof", desc: "Indicators with 85-day and 18-month targets." },
+    { file: "tiers.csv", title: "Three tiers", part: "All parts", desc: "Starter, Standard and Advanced, with must-haves and platform." }
+  ]
+};
+
+/* ---------- Readiness journey: profile options and the action library ----------
+   Each action is tied to one readiness question. It appears in a city's plan when
+   that question scores below 2. "when" places it in the plan timeline. */
+window.BAGUIO.journey = {
+  lguTypes: ["Municipality", "Component city", "Independent component city", "Highly urbanized city", "Province"],
+  portalOptions: [
+    { id: "none", label: "No place for data yet", hint: "Data sits in offices or PDFs" },
+    { id: "website", label: "Data on our general website", hint: "Reports or PDFs on the LGU site" },
+    { id: "portal", label: "A dedicated open data portal", hint: "A separate site for datasets" }
+  ],
+  officeOptions: ["10 or fewer", "11 to 20", "More than 20"],
+  buckets: [
+    { id: "w2", label: "Weeks 1 to 2", note: "Quick wins that cost nothing" },
+    { id: "d30", label: "Days 15 to 30", note: "Train and prepare" },
+    { id: "d85", label: "Days 31 to 85", note: "Publish and make it routine" },
+    { id: "m12", label: "Months 4 to 12", note: "Lock it in" }
+  ],
+  actions: [
+    { q: 0, c: "Mandate", when: "w2", cost: "No cost",
+      a0: "Ask the mayor (or governor) to sign a one-page Open Data Guidance Note that makes open data the default for every office.",
+      a1: "Turn the verbal commitment into a signed Guidance Note, so the rule is written down and survives a change of people.",
+      tool: "Guidance Note" },
+    { q: 1, c: "Mandate", when: "d85", cost: "No cost",
+      a0: "Add one clause to the Guidance Note: the rules cover externally funded projects, and data made with public money belongs to the LGU.",
+      a1: "Extend the rule to every externally funded project, not just some, and say so in the executive order.",
+      tool: "Guidance Note, executive order" },
+    { q: 2, c: "Stewards", when: "w2", cost: "No cost",
+      a0: "Name one data steward per office in writing. Add an alternate wherever you can.",
+      a1: "Name stewards in the offices that still have none, and add alternates so knowledge stays when someone moves.",
+      tool: "Steward designation letter, handover form" },
+    { q: 3, c: "Stewards", when: "d30", cost: "Staff time",
+      a0: "Run a half-day practical session for stewards: classify data, make a CSV, fill in the submission form.",
+      a1: "Extend the half-day session to everyone who handles data, and plan a yearly refresher.",
+      tool: "Half-day CSV sprint" },
+    { q: 4, c: "Standards", when: "w2", cost: "No cost",
+      a0: "Put a CC BY 4.0 license statement on every dataset you publish. This can be done this week.",
+      a1: "Apply the CC BY 4.0 license to the datasets that still have none.",
+      tool: "License statement" },
+    { q: 5, c: "Standards", when: "d30", cost: "Staff time",
+      a0: "Export your first 10 priority datasets as CSV. A tidy spreadsheet is fine to start.",
+      a1: "Convert the remaining main datasets to CSV or JSON and add a short metadata record to each.",
+      tool: "Format and metadata standard, sample datasets" },
+    { q: 6, c: "Pipeline", when: "d85", cost: "No cost",
+      a0: "Adopt a written data-sharing procedure: data published within 30 days, requests answered within 5 working days.",
+      a1: "Write down the procedure you already follow, with time limits, so it no longer depends on who is asked.",
+      tool: "Data-Sharing SOP" },
+    { q: 7, c: "Pipeline", when: "d85", cost: "No cost",
+      a0: "Use the five-gate Viability Checklist before approving any new program or funded project.",
+      a1: "Make the Viability Checklist required for every project, not only some.",
+      tool: "Sustainability Viability Checklist" },
+    { q: 8, c: "Proof", when: "d85", cost: "Staff time",
+      a0: "Take a baseline: run the 25-item staff survey and the 7-point portal audit, then repeat both every year.",
+      a1: "Replace the informal check with the survey and the portal audit, so results are comparable year to year.",
+      tool: "Staff survey, portal audit, scoring sheet" },
+    { q: 9, c: "Proof", when: "m12", cost: "No cost",
+      a0: "Publish a short yearly scorecard so residents can see progress.",
+      a1: "Move the scorecard from internal circulation to public release.",
+      tool: "Scorecard" }
+  ],
+  lockIn: { when: "m12", c: "Mandate", text: "Move up the mandate ladder: an executive order, then a local open data ordinance before the next election.", tool: "Ordinance outline" },
+  tierExtras: {
+    1: ["Use spreadsheet files on a simple web page or the national portal (data.gov.ph). You do not need a portal.", "Start with 10 priority datasets, not everything."],
+    2: ["Form a small data governance council that meets every quarter.", "Meet the seven portal requirements: license, CSV, free access, metadata, searchable addresses, several offices, outcome data."],
+    3: ["Agree shared classes, formats and metadata with neighboring LGUs so your data can be read together.", "Add APIs and automatic updates, and list your datasets on data.gov.ph."]
+  },
+  priorityDatasets: ["Budget execution", "Air and water quality readings", "Aggregate health counts", "Social indicators by barangay (CBMS)", "Hazard and risk by barangay", "Outcome indicators of externally funded projects"],
+  moreDatasets: ["Procurement and awarded contracts", "Ordinances and resolutions", "Infrastructure projects and status", "Business permits issued"],
+  notNeeded: ["New software", "New staff", "A license fee", "A portal, if you are starting at Tier 1"]
+};
+
+</script>
+<script>
+/* Baguio Open Data Model Toolkit: model explorer, portal checklist, tiers, guide, templates.
+   Plain JavaScript, no dependencies. The readiness journey is in journey.js. */
+(function () {
+  "use strict";
+  var B = window.BAGUIO;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
+  };
+
+  /* ---------- SDGs ---------- */
+  $("sdgs").innerHTML = B.sdgs.map(function (g) {
+    return '<div class="sdg"><span class="sdg-t">SDG ' + esc(g.t) + "</span><b>" + esc(g.name) + "</b><p>" + esc(g.how) + '</p><span class="small">Data: ' + esc(g.data) + "</span></div>";
+  }).join("");
+
+  /* ---------- model tabs ---------- */
+  var tabs = $("tabs"), panel = $("panel");
+  tabs.innerHTML = B.components.map(function (c, i) {
+    return '<button class="tab" role="tab" id="tab-' + c.id + '" aria-selected="' + (i === 0) + '" data-i="' + i + '"><span class="n">0' + (i + 1) + '</span><span class="t">' + esc(c.name) + '</span><span class="q">' + esc(c.q) + "</span></button>";
+  }).join("");
+  function showPart(i) {
+    var c = B.components[i];
+    [].forEach.call(tabs.children, function (t, k) { t.setAttribute("aria-selected", k === i); });
+    panel.setAttribute("aria-labelledby", "tab-" + c.id);
+    panel.innerHTML = '<div class="card"><p class="kicker">What it is</p><h3>' + esc(c.q) + "</h3><p>" + esc(c.what) + '</p><p class="small"><b>Templates and instruments:</b> ' + esc(c.instruments) + '</p><span class="speed">' + esc(c.speed) + '</span></div><div class="ev"><p class="kicker">Signs your LGU needs this part</p><p style="font-size:19px;color:#1A2622;margin:0">' + esc(c.signs) + "</p></div>";
+  }
+  tabs.addEventListener("click", function (e) { var b = e.target.closest(".tab"); if (b) showPart(+b.dataset.i); });
+  tabs.addEventListener("keydown", function (e) {
+    var cur = [].indexOf.call(tabs.children, document.activeElement); if (cur < 0) return;
+    var n = e.key === "ArrowRight" ? (cur + 1) % 5 : e.key === "ArrowLeft" ? (cur + 4) % 5 : -1;
+    if (n >= 0) { tabs.children[n].focus(); showPart(n); e.preventDefault(); }
+  });
+  showPart(0);
+
+  /* ---------- portal requirements checklist ---------- */
+  var reqState = store.get("bodm-req", B.requirements.map(function () { return false; }));
+  function drawReq() {
+    $("req").innerHTML = B.requirements.map(function (r, i) {
+      return '<li><input type="checkbox" id="r' + i + '" data-i="' + i + '"' + (reqState[i] ? " checked" : "") + '><label for="r' + i + '" style="flex:1"><b style="color:#1E4D40">' + r.n + ". " + esc(r.criterion) + '</b> <span class="status ' + (reqState[i] ? "yes" : "no") + '">' + (reqState[i] ? "Met" : "Not yet") + '</span><br><span class="small">' + esc(r.standard) + ". Owner: " + esc(r.owner) + ". Target: day " + esc(r.day) + ".</span></label></li>";
+    }).join("");
+    var n = reqState.filter(Boolean).length;
+    $("req-n").textContent = n;
+    $("req-bar").style.width = (n / 7 * 100) + "%";
+  }
+  $("req").addEventListener("change", function (e) { var i = +e.target.dataset.i; reqState[i] = e.target.checked; store.set("bodm-req", reqState); drawReq(); });
+  $("req-reset").addEventListener("click", function () { reqState = reqState.map(function () { return false; }); store.set("bodm-req", reqState); drawReq(); });
+  drawReq();
+
+  /* ---------- tiers ---------- */
+  var tierCol = ["#5FA7BF", "#3E8C6F", "#1E4D40"];
+  $("tier-cards").innerHTML = B.tiers.map(function (t, i) {
+    return '<div class="card tier">' + (i === 1 ? '<span class="pill up here">Where Baguio sits</span>' : "") + '<span class="lab" style="color:' + tierCol[i] + '">' + esc(t.tier) + "</span><h3>" + esc(t.name) + '</h3><p class="small" style="font-style:italic">' + esc(t.who) + "</p><ul>" + t.must.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + '</ul><p class="plat" style="color:' + tierCol[i] + '">' + esc(t.platform) + "</p></div>";
+  }).join("");
+
+  /* ---------- guide ---------- */
+  $("steps").innerHTML = B.replication.map(function (s, i) {
+    return '<div class="step"><div class="n">' + (i + 1) + "</div><b>" + esc(s.step) + '</b><span class="w">' + esc(s.when) + "</span><p>" + esc(s.what) + "</p></div>";
+  }).join("");
+  function table(el, cols, heads, rows) {
+    el.innerHTML = "<thead><tr>" + heads.map(function (x) { return "<th>" + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return "<tr>" + cols.map(function (c, k) { return "<td" + (k === 0 ? ' class="b"' : "") + ">" + esc(r[c]) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody>";
+  }
+  table($("t-85"), ["days", "action", "who", "addresses"], ["Days", "Action", "Owner (by role)", "Addresses"], B.pathway85);
+  table($("t-ind"), ["indicator", "d85", "m18"], ["Indicator", "After 85 days", "After 18 months"], B.indicators);
+
+  /* ---------- templates ---------- */
+  $("downloads").innerHTML = B.templates.map(function (f) {
+    return '<a href="data/' + f.file + '" download><div><span class="tpart">' + esc(f.part) + "</span><br><b>" + esc(f.title) + "</b><br><span>" + esc(f.desc) + '</span></div><span class="dlbtn">CSV &darr;</span></a>';
+  }).join("") + '<a href="data/catalog.json" download><div><span class="tpart">Standards</span><br><b>DCAT catalog</b><br><span>A machine-readable list of every template, as an example of a metadata catalog.</span></div><span class="dlbtn">JSON &darr;</span></a>';
+})();
+
+</script>
+<script>
+/* Readiness journey: profile, ten questions, result, plan, take it with you.
+   Plain JavaScript. Nothing is sent anywhere; answers can be carried in the page link. */
+(function () {
+  "use strict";
+  var B = window.BAGUIO, J = B.journey, Q = B.readiness;
+  var PARTS = ["Mandate", "Stewards", "Standards", "Pipeline", "Proof"];
+  var TIER = {
+    1: { name: "Tier 1, Starter", short: "Starter", color: "#5FA7BF", who: "Municipalities with small teams and no portal" },
+    2: { name: "Tier 2, Standard", short: "Standard", color: "#3E8C6F", who: "Cities and larger municipalities with a portal" },
+    3: { name: "Tier 3, Advanced", short: "Advanced", color: "#1E4D40", who: "Large cities, provinces and city clusters" }
+  };
+  var card = document.getElementById("jcard"), stepper = document.getElementById("stepper");
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var state = { step: 1, q: 0, name: "", type: null, portal: null, offices: null, answers: Q.map(function () { return null; }) };
+
+  /* ---------- scoring ---------- */
+  function total() { return state.answers.reduce(function (s, a) { return s + (a || 0); }, 0); }
+  function tierOf(t) { return t <= 7 ? 1 : t <= 14 ? 2 : 3; }
+  function partScores() {
+    var p = {}; PARTS.forEach(function (n) { p[n] = 0; });
+    state.answers.forEach(function (a, i) { p[Q[i].c] += a || 0; });
+    return p;
+  }
+  function weakest() {
+    var p = partScores();
+    return PARTS.slice().sort(function (a, b) { return p[a] - p[b] || PARTS.indexOf(a) - PARTS.indexOf(b); })[0];
+  }
+  function lguName() { return state.name.trim() || "your LGU"; }
+  function notes(tier) {
+    var n = [], portal = J.portalOptions[state.portal].id, type = J.lguTypes[state.type];
+    if (portal === "none" && tier > 1) n.push("Your answers point to " + TIER[tier].name + ", but you have no place to publish yet. Use the Tier 1 platform first: spreadsheet files on a simple web page or on data.gov.ph.");
+    if (portal === "portal" && tier === 1) n.push("You already have a portal. Keep it, and use the Tier 1 steps to put rules, stewards and licenses behind it.");
+    if (type === "Province") n.push("As a province, you can help component LGUs agree on shared classes, formats and metadata, the core of Tier 3.");
+    if (type === "Municipality" && state.offices === 0 && tier === 1) n.push("The Starter tier was designed for small teams like yours: one steward per office and ten datasets are enough to begin.");
+    return n;
+  }
+
+  /* ---------- share link ---------- */
+  function encode() {
+    return "#r=" + state.type + state.portal + state.offices + state.answers.join("") + (state.name.trim() ? "&n=" + encodeURIComponent(state.name.trim()) : "");
+  }
+  function decode() {
+    var m = /[#&]r=(\d)(\d)(\d)([0-2]{10})/.exec(location.hash);
+    if (!m) return false;
+    state.type = +m[1]; state.portal = +m[2]; state.offices = +m[3];
+    if (state.type >= J.lguTypes.length || state.portal >= J.portalOptions.length || state.offices >= J.officeOptions.length) return false;
+    state.answers = m[4].split("").map(Number);
+    var n = /[#&]n=([^&]*)/.exec(location.hash);
+    if (n) { try { state.name = decodeURIComponent(n[1]).slice(0, 80); } catch (e) { state.name = ""; } }
+    state.step = 3; return true;
+  }
+  function shareURL() { return location.href.split("#")[0] + encode(); }
+
+  /* ---------- rendering ---------- */
+  function go(step) {
+    state.step = step; render();
+    var top = card.getBoundingClientRect().top + window.pageYOffset - 140;
+    if (Math.abs(window.pageYOffset - top) > 40) window.scrollTo({ top: top, behavior: "smooth" });
+  }
+  function setStepper() {
+    [].forEach.call(stepper.children, function (li, i) {
+      li.className = i + 1 < state.step ? "done" : i + 1 === state.step ? "now" : "";
+      if (i + 1 === state.step) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    });
+  }
+  function render() {
+    setStepper();
+    ({ 1: profile, 2: question, 3: result, 4: plan, 5: takeAway })[state.step]();
+  }
+
+  function profile() {
+    var ok = state.type !== null && state.portal !== null && state.offices !== null;
+    card.innerHTML =
+      '<p class="kicker">Step 1 of 5</p><h2 style="margin-bottom:28px">Tell us about your LGU.</h2>' +
+      '<div class="field"><label for="j-name">Name of your LGU (optional)</label><input type="text" id="j-name" maxlength="80" placeholder="e.g. Municipality of La Trinidad" value="' + esc(state.name) + '"></div>' +
+      '<div class="field"><span class="lab">Type of LGU</span><div class="chips" data-k="type">' + J.lguTypes.map(function (t, i) { return '<button type="button" class="chip" data-v="' + i + '" aria-pressed="' + (state.type === i) + '">' + esc(t) + "</button>"; }).join("") + "</div></div>" +
+      '<div class="field"><span class="lab">Where does your data live today?</span><div class="opt-cards" data-k="portal">' + J.portalOptions.map(function (o, i) { return '<button type="button" class="opt-card" data-v="' + i + '" aria-pressed="' + (state.portal === i) + '"><b>' + esc(o.label) + "</b><span>" + esc(o.hint) + "</span></button>"; }).join("") + "</div></div>" +
+      '<div class="field"><span class="lab">How many offices handle program data?</span><div class="chips" data-k="offices">' + J.officeOptions.map(function (t, i) { return '<button type="button" class="chip" data-v="' + i + '" aria-pressed="' + (state.offices === i) + '">' + esc(t) + "</button>"; }).join("") + "</div></div>" +
+      '<div class="jnav"><span class="small">Your answers stay in this browser.</span><button type="button" class="btn big" id="j-next"' + (ok ? "" : " disabled") + ">Start the ten questions</button></div>";
+    card.querySelector("#j-name").addEventListener("input", function (e) { state.name = e.target.value; });
+    [].forEach.call(card.querySelectorAll("[data-k]"), function (group) {
+      group.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        state[group.dataset.k] = +b.dataset.v; profile();
+      });
+    });
+    card.querySelector("#j-next").addEventListener("click", function () { state.q = 0; go(2); });
+  }
+
+  function question() {
+    var i = state.q, q = Q[i], done = state.answers.filter(function (a) { return a !== null; }).length;
+    card.innerHTML =
+      '<div class="qhead"><span>Question ' + (i + 1) + " of 10</span><span>" + esc(q.c) + "</span></div>" +
+      '<div class="qprog"><i style="width:' + (done / 10 * 100) + '%"></i></div>' +
+      '<p class="kicker">' + esc(q.c) + '</p><p class="qtext">' + esc(q.q) + "</p>" +
+      '<div class="answers">' + q.o.map(function (o, v) { return '<button type="button" class="answer" data-v="' + v + '" aria-pressed="' + (state.answers[i] === v) + '"><span class="sc">' + v + "</span>" + esc(o) + "</button>"; }).join("") + "</div>" +
+      '<div class="jnav"><button type="button" class="btn ghost" id="j-back">Back</button>' +
+      (done === 10 ? '<button type="button" class="btn big" id="j-result">See my result</button>' : '<span class="small">Pick the answer closest to today, not the plan.</span>') + "</div>";
+    card.querySelector(".answers").addEventListener("click", function (e) {
+      var b = e.target.closest(".answer"); if (!b) return;
+      state.answers[i] = +b.dataset.v;
+      question();
+      setTimeout(function () {
+        if (state.step !== 2 || state.q !== i) return;
+        var allDone = state.answers.every(function (a) { return a !== null; });
+        if (i < 9) { state.q = i + 1; question(); }
+        else if (allDone) { go(3); }
+        else { state.q = state.answers.indexOf(null); question(); }
+      }, 220);
+    });
+    card.querySelector("#j-back").addEventListener("click", function () { if (i === 0) go(1); else { state.q = i - 1; question(); } });
+    var r = card.querySelector("#j-result"); if (r) r.addEventListener("click", function () { go(3); });
+  }
+
+  function result() {
+    var t = total(), tier = tierOf(t), p = partScores(), w = weakest();
+    card.innerHTML =
+      '<p class="kicker">Step 3 of 5 &nbsp;|&nbsp; Result for ' + esc(lguName()) + "</p>" +
+      '<div class="res-top"><div>' +
+      '<p class="small" style="margin:0">Your starting point</p><div class="tierbig" style="color:' + TIER[tier].color + '">' + TIER[tier].name + "</div>" +
+      '<p class="muted" style="margin:0">' + esc(TIER[tier].who) + ".</p>" +
+      '<p style="font-size:44px;font-weight:700;color:#1E4D40;margin:22px 0 0;letter-spacing:-.03em">' + t + '<span class="muted" style="font-size:22px"> / 20</span></p>' +
+      '<div class="bands"><i style="width:38.1%;background:#5FA7BF"></i><i style="width:33.3%;background:#3E8C6F"></i><i style="width:28.6%;background:#1E4D40"></i></div>' +
+      '<div class="marker"><b style="left:calc(' + (t / 20 * 100) + '% - 1px)"></b></div>' +
+      '<p class="small">0 to 7: Tier 1 &nbsp;|&nbsp; 8 to 14: Tier 2 &nbsp;|&nbsp; 15 to 20: Tier 3</p>' +
+      notes(tier).map(function (n) { return '<div class="note">' + esc(n) + "</div>"; }).join("") +
+      "</div><div>" +
+      '<p class="kicker">Your five parts</p><div class="parts">' + PARTS.map(function (n) {
+        var v = p[n], col = v <= 1 ? "#7B1113" : v <= 2 ? "#5FA7BF" : "#1E4D40";
+        return '<div class="part-row' + (n === w ? " weak" : "") + '"><b>' + n + '</b><div class="bar"><i style="width:' + (v / 4 * 100) + "%;background:" + col + '"></i></div><span>' + v + " / 4</span></div>";
+      }).join("") + "</div>" +
+      '<p style="margin-top:18px">Fix first: <b style="color:#7B1113">' + w + '</b><span class="flag">Weakest part</span></p>' +
+      '<div class="bench"><p class="kicker">What ' + TIER[tier].short + ' means</p><ul>' + B.tiers[tier - 1].must.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + '</ul><p class="small" style="margin:10px 0 0">Platform: ' + esc(B.tiers[tier - 1].platform) + '.</p></div>' +
+      "</div></div>" +
+      '<div class="jnav"><button type="button" class="btn ghost" id="j-redo">Change answers</button><button type="button" class="btn big" id="j-plan">See my plan</button></div>';
+    card.querySelector("#j-redo").addEventListener("click", function () { state.q = 0; go(2); });
+    card.querySelector("#j-plan").addEventListener("click", function () { go(4); });
+  }
+
+  function buildActions() {
+    var w = weakest(), list = [];
+    J.actions.forEach(function (a) {
+      var v = state.answers[a.q]; if (v === 2) return;
+      list.push({ when: a.when, c: a.c, text: v === 0 ? a.a0 : a.a1, tool: a.tool, cost: a.cost, weak: a.c === w });
+    });
+    var mand = state.answers[0] + state.answers[1];
+    if (mand < 4 || tierOf(total()) > 1) list.push({ when: J.lockIn.when, c: J.lockIn.c, text: J.lockIn.text, tool: J.lockIn.tool, cost: "No cost", weak: false });
+    return list;
+  }
+
+  function planHTML(forPrint) {
+    var tier = tierOf(total()), w = weakest(), acts = buildActions();
+    var firstWeak = acts.filter(function (a) { return a.weak; }).sort(function (a, b) { return order(a.when) - order(b.when); })[0];
+    function order(id) { return J.buckets.map(function (b) { return b.id; }).indexOf(id); }
+    var html =
+      '<div class="plan-head"><div><p class="kicker">' + (forPrint ? "Open data readiness plan" : "Step 4 of 5 &nbsp;|&nbsp; Your plan") + "</p>" +
+      '<h2 style="margin-bottom:4px">Open data plan for ' + esc(lguName()) + "</h2>" +
+      '<p class="muted" style="margin:0">' + esc(J.lguTypes[state.type]) + " &nbsp;|&nbsp; Starting point: <b style=\"color:" + TIER[tier].color + '">' + TIER[tier].name + "</b> &nbsp;|&nbsp; Score " + total() + " / 20</p></div></div>" +
+      (firstWeak ? '<div class="fixfirst"><p class="kicker">Fix first: ' + esc(w) + "</p><b style=\"font-size:19px\">" + esc(firstWeak.text) + "</b></div>" : '<div class="note" style="margin:20px 0 28px">Your answers are strong across all five parts. Focus on keeping it up: re-score every year and publish the result.</div>') +
+      '<div class="timeline">' + J.buckets.map(function (b) {
+        var items = acts.filter(function (a) { return a.when === b.id; });
+        return '<div class="bucket"><h4>' + esc(b.label) + '</h4><div class="bn">' + esc(b.note) + "</div>" +
+          (items.length ? items.map(function (a) {
+            return '<div class="act"><span class="tag' + (a.weak ? " weak" : "") + '">' + esc(a.c) + "</span><p>" + esc(a.text) + '</p><div class="meta">Use: ' + esc(a.tool) + " &nbsp;|&nbsp; " + esc(a.cost) + "</div></div>";
+          }).join("") : '<div class="empty">Nothing needed here. You already have this in place.</div>') + "</div>";
+      }).join("") + "</div>" +
+      '<div class="plan-extra">' +
+      '<div class="box"><p class="kicker">For ' + TIER[tier].short + " LGUs</p><ul>" + J.tierExtras[tier].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
+      '<div class="box"><p class="kicker">Datasets to start with</p><ul>' + J.priorityDatasets.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul><p class="small" style="margin:10px 0 0">Also common: ' + esc(J.moreDatasets.join(", ")) + ".</p></div>" +
+      '<div class="box"><p class="kicker">What you do not need</p><ul>' + J.notNeeded.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
+      "</div>" +
+      '<p class="small print-only" style="margin-top:24px">Made with the Baguio Open Data Model Toolkit (Aspuria, 2026, SDS 298 Field Study, UP Los Ba&ntilde;os). A self-check, not a certification. The ten questions have not yet been tested outside Baguio.</p>';
+    return html;
+  }
+
+  function plan() {
+    card.innerHTML = planHTML(false) +
+      '<div class="jnav no-print"><button type="button" class="btn ghost" id="j-back">Back to result</button><button type="button" class="btn big" id="j-take">Take it with you</button></div>';
+    card.querySelector("#j-back").addEventListener("click", function () { go(3); });
+    card.querySelector("#j-take").addEventListener("click", function () { go(5); });
+  }
+
+  function takeAway() {
+    var url = shareURL();
+    try { history.replaceState(null, "", encode()); } catch (e) { /* sandboxed preview */ }
+    card.innerHTML =
+      '<p class="kicker">Step 5 of 5</p><h2>Take it with you.</h2>' +
+      '<p class="lede" style="margin-bottom:28px">Bring the plan to your mayor, your planning office or your council. Nothing was saved on a server, so keep the link or the printout.</p>' +
+      '<div class="grid2">' +
+      '<div class="box" style="background:#EAF3EE;border-radius:16px;padding:24px"><h3>Print or save as PDF</h3><p class="small">A clean, one-page version of your plan with your LGU\'s name on it.</p><button type="button" class="btn" id="j-print">Print the plan</button></div>' +
+      '<div class="box" style="background:#EAF3EE;border-radius:16px;padding:24px"><h3>Share the result</h3><p class="small">This link carries your answers. Anyone who opens it sees the same result and plan.</p><div class="share"><input type="text" readonly id="j-url" value="' + esc(url) + '" aria-label="Share link"><button type="button" class="btn" id="j-copy">Copy link</button></div><p class="small" id="j-copied" aria-live="polite"></p></div>' +
+      "</div>" +
+      '<h3 style="margin-top:40px">Then follow the six steps</h3><p class="small">Diagnose, prioritize, adapt, endorse, quick wins, embed. About a year. <a href="#guide">See the guide</a>.</p>' +
+      '<div id="j-printable" style="display:none">' + planHTML(true) + "</div>" +
+      '<div class="jnav"><button type="button" class="btn ghost" id="j-back">Back to plan</button><button type="button" class="btn ghost" id="j-restart">Start over</button></div>';
+    card.querySelector("#j-back").addEventListener("click", function () { go(4); });
+    card.querySelector("#j-restart").addEventListener("click", function () {
+      state = { step: 1, q: 0, name: "", type: null, portal: null, offices: null, answers: Q.map(function () { return null; }) };
+      try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ }
+      go(1);
+    });
+    card.querySelector("#j-copy").addEventListener("click", function () {
+      var inp = card.querySelector("#j-url"), msg = card.querySelector("#j-copied");
+      var fallback = function () { inp.select(); try { document.execCommand("copy"); msg.textContent = "Link copied."; } catch (e) { msg.textContent = "Select the link and copy it."; } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(function () { msg.textContent = "Link copied."; }, fallback); else fallback();
+    });
+    card.querySelector("#j-print").addEventListener("click", function () {
+      var keep = card.innerHTML;
+      card.innerHTML = planHTML(true);
+      setTimeout(function () {
+        try { window.print(); } catch (e) { /* printing unavailable */ }
+        card.innerHTML = keep; takeAway();
+      }, 50);
+    });
+  }
+
+  /* ---------- start ---------- */
+  decode();
+  render();
+  window.addEventListener("hashchange", function () { if (decode()) render(); });
+})();
+
+</script>
+</body>
+</html>
