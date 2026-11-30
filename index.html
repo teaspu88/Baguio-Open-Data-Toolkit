@@ -275,6 +275,7 @@ footer .up{color:var(--maroon);font-weight:700}
 .startnote .kicker{color:#A9CDBD;margin-bottom:6px}
 .startnote p:last-child{margin:0;font-size:17px;max-width:900px}
 @media print{.startnote{background:#fff;color:#1A2622;border:1px solid #D3E0D9}.startnote .kicker{color:#3E8C6F}}
+.flag.ok{background:var(--leaf)}
 
 </style>
 </head>
@@ -636,7 +637,8 @@ window.BAGUIO.journey = {
   },
   priorityDatasets: ["Budget execution", "Air and water quality readings", "Aggregate health counts", "Social indicators by barangay (CBMS)", "Hazard and risk by barangay", "Outcome indicators of externally funded projects"],
   moreDatasets: ["Procurement and awarded contracts", "Ordinances and resolutions", "Infrastructure projects and status", "Business permits issued"],
-  notNeeded: ["New software", "New staff", "A license fee", "A portal, if you are starting at Tier 1"]
+  notNeeded: ["New software", "New staff", "A license fee", "A portal, if you are starting at Tier 1"],
+  keepGoing: ["Re-score every year with the staff survey and the portal audit", "Publish the scorecard", "Train new stewards when staff change", "Review data classes once a year"]
 };
 
 </script>
@@ -739,9 +741,23 @@ window.BAGUIO.journey = {
     state.answers.forEach(function (a, i) { p[Q[i].c] += a || 0; });
     return p;
   }
-  function weakest() {
-    var p = partScores();
-    return PARTS.slice().sort(function (a, b) { return p[a] - p[b] || PARTS.indexOf(a) - PARTS.indexOf(b); })[0];
+  /* The parts to fix first: those tied at the lowest score, if that score is below 4.
+     All five in place: none. All five tied below 4: start with Mandate, the first lever. */
+  function focus() {
+    var p = partScores(), min = Math.min.apply(null, PARTS.map(function (n) { return p[n]; }));
+    if (min === 4) return [];
+    var low = PARTS.filter(function (n) { return p[n] === min; });
+    return low.length === PARTS.length ? ["Mandate"] : low;
+  }
+  function allTied() {
+    var p = partScores(); return PARTS.every(function (n) { return p[n] === p[PARTS[0]]; });
+  }
+  function joinParts(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function focusLine() {
+    var f = focus();
+    if (!f.length) return '<p style="margin-top:18px"><b style="color:#1E4D40">All five parts are in place.</b><span class="flag ok">Keep it up</span></p><p class="small" style="margin:6px 0 0">Your next steps are about scale: shared standards with neighbors, live data and a yearly public scorecard.</p>';
+    if (allTied()) return '<p style="margin-top:18px">Start with: <b style="color:#7B1113">Mandate</b><span class="flag">Start here</span></p><p class="small" style="margin:6px 0 0">All five parts score the same. Mandate comes first because when leaders require sharing, the other parts follow.</p>';
+    return '<p style="margin-top:18px">Fix first: <b style="color:#7B1113">' + joinParts(f) + '</b><span class="flag">' + (f.length > 1 ? "Lowest parts" : "Weakest part") + "</span></p>";
   }
   function lguName() { return state.name.trim() || "your LGU"; }
   function notes(tier) {
@@ -845,7 +861,7 @@ window.BAGUIO.journey = {
   }
 
   function result() {
-    var t = total(), tier = tierOf(t), p = partScores(), w = weakest();
+    var t = total(), tier = tierOf(t), p = partScores(), f = focus();
     card.innerHTML =
       '<p class="kicker">Step 3 of 5 &nbsp;|&nbsp; Result for ' + esc(lguName()) + "</p>" +
       '<div class="res-top"><div>' +
@@ -859,9 +875,9 @@ window.BAGUIO.journey = {
       "</div><div>" +
       '<p class="kicker">Your five parts</p><div class="parts">' + PARTS.map(function (n) {
         var v = p[n], col = v <= 1 ? "#7B1113" : v <= 2 ? "#5FA7BF" : "#1E4D40";
-        return '<div class="part-row' + (n === w ? " weak" : "") + '"><b>' + n + '</b><div class="bar"><i style="width:' + (v / 4 * 100) + "%;background:" + col + '"></i></div><span>' + v + " / 4</span></div>";
+        return '<div class="part-row' + (f.indexOf(n) > -1 ? " weak" : "") + '"><b>' + n + '</b><div class="bar"><i style="width:' + (v / 4 * 100) + "%;background:" + col + '"></i></div><span>' + v + " / 4</span></div>";
       }).join("") + "</div>" +
-      '<p style="margin-top:18px">Fix first: <b style="color:#7B1113">' + w + '</b><span class="flag">Weakest part</span></p>' +
+      focusLine() +
       '<div class="bench"><p class="kicker">What ' + TIER[tier].short + ' means</p><ul>' + B.tiers[tier - 1].must.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + '</ul><p class="small" style="margin:10px 0 0">Platform: ' + esc(B.tiers[tier - 1].platform) + '.</p></div>' +
       "</div></div>" +
       '<div class="jnav"><button type="button" class="btn ghost" id="j-redo">Change answers</button><button type="button" class="btn big" id="j-plan">See my plan</button></div>';
@@ -871,25 +887,25 @@ window.BAGUIO.journey = {
   }
 
   function buildActions() {
-    var w = weakest(), list = [];
+    var f = focus(), list = [];
     J.actions.forEach(function (a) {
       var v = state.answers[a.q]; if (v === 2) return;
-      list.push({ when: a.when, c: a.c, text: v === 0 ? a.a0 : a.a1, tool: a.tool, cost: a.cost, weak: a.c === w });
+      list.push({ when: a.when, c: a.c, text: v === 0 ? a.a0 : a.a1, tool: a.tool, cost: a.cost, weak: f.indexOf(a.c) > -1 });
     });
     var mand = state.answers[0] + state.answers[1];
-    if (mand < 4 || tierOf(total()) > 1) list.push({ when: J.lockIn.when, c: J.lockIn.c, text: J.lockIn.text, tool: J.lockIn.tool, cost: "No cost", weak: false });
+    if (mand < 4 || tierOf(total()) > 1) list.push({ when: J.lockIn.when, c: J.lockIn.c, text: mand < 4 ? J.lockIn.text : "If your rule is still a memo or an executive order, move it into a local ordinance so it survives the next election.", tool: J.lockIn.tool, cost: "No cost", weak: false });
     return list;
   }
 
   function planHTML(forPrint) {
-    var tier = tierOf(total()), w = weakest(), acts = buildActions();
+    var tier = tierOf(total()), f = focus(), acts = buildActions();
     var firstWeak = acts.filter(function (a) { return a.weak; }).sort(function (a, b) { return order(a.when) - order(b.when); })[0];
     function order(id) { return J.buckets.map(function (b) { return b.id; }).indexOf(id); }
     var html =
       '<div class="plan-head"><div><p class="kicker">' + (forPrint ? "Open data readiness plan" : "Step 4 of 5 &nbsp;|&nbsp; Your plan") + "</p>" +
       '<h2 style="margin-bottom:4px">Open data plan for ' + esc(lguName()) + "</h2>" +
       '<p class="muted" style="margin:0">' + esc(J.lguTypes[state.type]) + " &nbsp;|&nbsp; Starting point: <b style=\"color:" + TIER[tier].color + '">' + TIER[tier].name + "</b> &nbsp;|&nbsp; Score " + total() + " / 20</p></div></div>" +
-      (firstWeak ? '<div class="fixfirst"><p class="kicker">Fix first: ' + esc(w) + "</p><b style=\"font-size:19px\">" + esc(firstWeak.text) + "</b></div>" : '<div class="note" style="margin:20px 0 28px">Your answers are strong across all five parts. Focus on keeping it up: re-score every year and publish the result.</div>') +
+      (firstWeak ? '<div class="fixfirst"><p class="kicker">' + (allTied() ? "Start with: " : "Fix first: ") + esc(joinParts(f)) + "</p><b style=\"font-size:19px\">" + esc(firstWeak.text) + "</b></div>" : '<div class="note" style="margin:20px 0 28px"><b>All five parts are in place.</b> Keep it up: re-score every year, publish the result, and use the steps for your tier below to scale.</div>') +
       '<div class="timeline">' + J.buckets.map(function (b) {
         var items = acts.filter(function (a) { return a.when === b.id; });
         return '<div class="bucket"><h4>' + esc(b.label) + '</h4><div class="bn">' + esc(b.note) + "</div>" +
@@ -900,8 +916,8 @@ window.BAGUIO.journey = {
       '<div class="startnote"><p class="kicker">Only the start</p><p>The 85 days are only the start. They put the rules, roles and first fixes in place. An LGU becomes an open data LGU when its offices publish real datasets on a regular schedule, and when a local ordinance makes the rules binding beyond one administration.</p></div>' +
       '<div class="plan-extra">' +
       '<div class="box"><p class="kicker">For ' + TIER[tier].short + " LGUs</p><ul>" + J.tierExtras[tier].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
-      '<div class="box"><p class="kicker">Datasets to start with</p><ul>' + J.priorityDatasets.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul><p class="small" style="margin:10px 0 0">Also common: ' + esc(J.moreDatasets.join(", ")) + ".</p></div>" +
-      '<div class="box"><p class="kicker">What you do not need</p><ul>' + J.notNeeded.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
+      '<div class="box"><p class="kicker">' + (tier === 3 ? "Datasets to keep current" : "Datasets to start with") + '</p><ul>' + J.priorityDatasets.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul><p class="small" style="margin:10px 0 0">Also common: ' + esc(J.moreDatasets.join(", ")) + ".</p></div>" +
+      (tier === 3 ? '<div class="box"><p class="kicker">Keep it going</p><ul>' + J.keepGoing.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" : '<div class="box"><p class="kicker">What you do not need</p><ul>' + J.notNeeded.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>") +
       "</div>" +
       '<p class="small print-only" style="margin-top:24px">Made with the Baguio Open Data Model Toolkit (Aspuria, 2026, SDS 298 Field Study, UP Los Ba&ntilde;os). A self-check, not a certification. The ten questions have not yet been tested outside Baguio.</p>';
     return html;
