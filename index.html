@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Data Toolkit for Philippine LGUs</title>
+<title>Open Data Readiness Toolkit for Philippine LGUs</title>
 <meta name="description" content="A free toolkit for Philippine LGUs: check your open data readiness, get a step-by-step plan, and use the templates of the Baguio Open Data Model.">
 <style>
 :root{
@@ -276,6 +276,8 @@ footer .up{color:var(--maroon);font-weight:700}
 .startnote p:last-child{margin:0;font-size:17px;max-width:900px}
 @media print{.startnote{background:#fff;color:#1A2622;border:1px solid #D3E0D9}.startnote .kicker{color:#3E8C6F}}
 .flag.ok{background:var(--leaf)}
+@media (max-width: 480px) { .brand { font-size: 13px; letter-spacing: -0.01em; white-space: nowrap; } }
+@media (max-width: 360px) { .brand { font-size: 11.5px; } }
 
 </style>
 </head>
@@ -283,7 +285,7 @@ footer .up{color:var(--maroon);font-weight:700}
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top">Open Data Toolkit for Philippine LGUs<span>.</span></a>
+    <a class="brand" href="#top">Open Data Readiness Toolkit for Philippine LGUs<span>.</span></a>
     <ul>
       <li><a class="l" href="#journey">Readiness check</a></li>
       <li><a class="l" href="#model">The model</a></li>
@@ -298,15 +300,16 @@ footer .up{color:var(--maroon);font-weight:700}
 
 <header class="hero" id="top">
   <div class="wrap hero-grid"><div>
-    <p class="kicker" style="margin-bottom:4px">Open Data Toolkit for Philippine LGUs</p>
-    <p class="small" style="margin:0 0 18px;opacity:.85">Developed from Baguio City's model of open data governance</p>
+    <p class="kicker" style="margin-bottom:4px">Open Data Readiness Toolkit for Philippine LGUs</p>
+    <p class="small" style="margin:0 0 18px;opacity:.85">Developed from Baguio City's open data model</p>
     <h1 style="font-size:clamp(40px,5.4vw,70px)">Is your LGU ready<br><em>for open data?</em></h1>
-    <p class="lede">Answer ten questions and get your starting tier, the part to fix first, and a step-by-step plan for your city, municipality or province. Then use the free templates to do it.</p>
+    <p class="lede">Check whether your LGU has the rules, people and routines that keep open data going. Answer ten questions and get your starting tier, the part to fix first, and a step-by-step plan. Then use the free templates to do it.</p>
     <div class="cta-row">
       <a class="btn big" href="#journey" id="cta-start">Start the check</a>
       <a class="btn ghost big" href="#model">See the model</a>
     </div>
     <p class="small" style="margin-top:18px">About 5 minutes. Nothing you enter leaves your browser. New to open data? <a href="#why">See why it matters</a>.</p>
+    <p class="small" style="margin-top:8px">This is not a data portal. It helps you get ready to publish on any platform: your own website, data.gov.ph or another open portal.</p>
   </div>
   <div class="hero-demo" aria-hidden="true">
     <span class="pill">Example result</span>
@@ -326,7 +329,7 @@ footer .up{color:var(--maroon);font-weight:700}
 
 <div class="gov-band">
   <div class="wrap gov-inner">
-    <p class="kicker" style="color:#A9CDBD;margin:0">A building block for transparency</p>
+    <p class="kicker" style="color:#A9CDBD;margin:0">A building block for governance</p>
     <p class="gov-text">Open data is one of the building blocks of transparent, accountable government, and it grows stronger every time someone uses it.</p>
   </div>
 </div>
@@ -364,12 +367,12 @@ footer .up{color:var(--maroon);font-weight:700}
 <section id="tracker">
   <div class="wrap">
     <p class="kicker">Standards in practice</p>
-    <h2>The seven portal requirements.</h2>
-    <p class="lede">What an outsider should be able to do with your data. Tick each one your portal or data page meets. Your ticks stay in this browser only.</p>
+    <h2>Seven publishing standards.</h2>
+    <p class="lede">What anyone should be able to do with your data, whatever platform you publish on. Tick each one your LGU meets. Your ticks stay in this browser only.</p>
     <div class="grid2" style="grid-template-columns:2fr 1fr;align-items:start">
       <div class="card"><ul class="track-list" id="req"></ul></div>
       <div class="card result">
-        <p class="kicker">Requirements met</p>
+        <p class="kicker">Standards met</p>
         <div class="score-ring"><span id="req-n">0</span><span class="muted" style="font-size:32px"> of 7</span></div>
         <div class="track" style="margin:18px 0 10px"><i id="req-bar" style="width:0;background:var(--leaf)"></i></div>
         <p class="small">Suggested targets: 4 to 5 of 7 after 85 days, 6 to 7 of 7 after 18 months.</p>
@@ -427,7 +430,7 @@ footer .up{color:var(--maroon);font-weight:700}
     <div>
       <p class="kicker">About the toolkit</p>
       <h2>Born in Baguio. Built for every LGU.</h2>
-      <p class="lede" style="margin-bottom:20px">The Baguio Open Data Model was co-developed with the City Government of Baguio in a 2026 field study. It supports the city's work on transparency and accountability, as one of the building blocks that help residents and offices make better decisions together. The city tested the model by updating its own open data portal and dashboards.</p>
+      <p class="lede" style="margin-bottom:20px">The Baguio Open Data Model was co-developed with the City Government of Baguio in a 2026 field study. It supports the city's work on transparency and accountability, as one of the building blocks that help residents and offices make better decisions together. It focuses on the governance side of open data: the mandate, stewards, standards, routines and proof that make publishing last beyond one administration. The city tested the model by updating its own open data portal and dashboards.</p>
       <p>This toolkit shares the model, not the city's data. Anyone can use it to start their own LGU's open data journey.</p>
     </div>
     <div class="card about-card">
@@ -441,13 +444,13 @@ footer .up{color:var(--maroon);font-weight:700}
 
 <footer>
   <div class="wrap">
-    <p>Open Data Toolkit for Philippine LGUs &nbsp;|&nbsp; Developed with the City Government of Baguio</p>
+    <p>Open Data Readiness Toolkit for Philippine LGUs &nbsp;|&nbsp; Developed with the City Government of Baguio</p>
     <p>A self-check and toolkit, not a certification. Content: CC BY 4.0. Code: MIT.</p>
   </div>
 </footer>
 
 <script>
-/* Open Data Toolkit for Philippine LGUs
+/* Open Data Readiness Toolkit for Philippine LGUs
    The model comes from: Aspuria, A. K. (2026). The Baguio Model: Co-Developing Open Data Governance
    for LGUs. SDS 298 Field Study, University of the Philippines Los Banos, with the City Government of Baguio.
    This file holds the toolkit only. It contains no data from the study; the study's findings can be
@@ -463,7 +466,7 @@ window.BAGUIO = {
       signs: "No one is named to fix access or format problems, and knowledge leaves when a staff member is reassigned.",
       instruments: "Steward designation letter; handover protocol", speed: "Slow part: keeps knowledge in roles, not people" },
     { id: "standards", name: "Standards", q: "What counts as open data?",
-      what: "Three data classes (open, restricted, confidential), CC BY 4.0, CSV or JSON, a minimum DCAT-based metadata record, and seven portal requirements. Counts that identify no one are open; table cells under five cases are combined or withheld.",
+      what: "Three data classes (open, restricted, confidential), CC BY 4.0, CSV or JSON, a minimum DCAT-based metadata record, and seven publishing standards. Counts that identify no one are open; table cells under five cases are combined or withheld.",
       signs: "Files are PDFs, nothing carries a license, and aggregate counts are held back out of fear of the Data Privacy Act.",
       instruments: "Format and metadata standard; privacy check; dataset inventory", speed: "Medium part: keeps data usable as programs start" },
     { id: "pipeline", name: "Pipeline", q: "How does data reach the public?",
@@ -559,7 +562,7 @@ window.BAGUIO = {
     { file: "metadata_record_template.csv", title: "Metadata record (DCAT minimum)", part: "Standards", desc: "The fields every published dataset should carry, with what to enter." },
     { file: "format_standard.csv", title: "Format standard", part: "Standards", desc: "Rules for files, dates, numbers, places (PSGC), file names and versions." },
     { file: "privacy_check.csv", title: "Privacy check before release", part: "Standards", desc: "Five questions under RA 10173 before any dataset is submitted." },
-    { file: "portal_requirements_checklist.csv", title: "Seven portal requirements", part: "Standards", desc: "The requirements, the standard for each, the owner and a target day." },
+    { file: "portal_requirements_checklist.csv", title: "Seven publishing standards", part: "Standards", desc: "The requirements, the standard for each, the owner and a target day." },
     { file: "data_request_log_template.csv", title: "Data request log", part: "Pipeline", desc: "Track restricted-data requests and answer within 5 working days." },
     { file: "viability_checklist.csv", title: "Sustainability Viability Checklist", part: "Pipeline", desc: "Five gates before a new program or funded project is approved, and the decision rule." },
     { file: "steward_handover_checklist.csv", title: "Steward handover checklist", part: "Stewards", desc: "What a departing steward passes on within 5 working days." },
@@ -634,7 +637,7 @@ window.BAGUIO.journey = {
   lockIn: { when: "m12", c: "Mandate", text: "Move up the mandate ladder: an executive order, then a local open data ordinance before the next election.", tool: "Ordinance outline" },
   tierExtras: {
     1: ["Use spreadsheet files on a simple web page or the national portal (data.gov.ph). You do not need a portal.", "Start with 10 priority datasets, not everything."],
-    2: ["Form a small data governance council that meets every quarter.", "Meet the seven portal requirements: license, CSV, free access, metadata, searchable addresses, several offices, outcome data."],
+    2: ["Form a small data governance council that meets every quarter.", "Meet the seven publishing standards: license, CSV, free access, metadata, searchable addresses, several offices, outcome data."],
     3: ["Agree shared classes, formats and metadata with neighboring LGUs so your data can be read together.", "Add APIs and automatic updates, and list your datasets on data.gov.ph."]
   },
   priorityDatasets: ["Budget execution", "Air and water quality readings", "Aggregate health counts", "Social indicators by barangay (CBMS)", "Hazard and risk by barangay", "Outcome indicators of externally funded projects"],
@@ -645,7 +648,7 @@ window.BAGUIO.journey = {
 
 </script>
 <script>
-/* Open Data Toolkit for Philippine LGUs: model explorer, portal checklist, tiers, guide, templates.
+/* Open Data Readiness Toolkit for Philippine LGUs: model explorer, portal checklist, tiers, guide, templates.
    Plain JavaScript, no dependencies. The readiness journey is in journey.js. */
 (function () {
   "use strict";
@@ -681,7 +684,7 @@ window.BAGUIO.journey = {
   });
   showPart(0);
 
-  /* portal requirements checklist */
+  /* publishing standards checklist */
   var reqState = store.get("bodm-req", B.requirements.map(function () { return false; }));
   function drawReq() {
     $("req").innerHTML = B.requirements.map(function (r, i) {
@@ -921,7 +924,7 @@ window.BAGUIO.journey = {
       '<div class="box"><p class="kicker">' + (tier === 3 ? "Datasets to keep current" : "Datasets to start with") + '</p><ul>' + J.priorityDatasets.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul><p class="small" style="margin:10px 0 0">Also common: ' + esc(J.moreDatasets.join(", ")) + ".</p></div>" +
       (tier === 3 ? '<div class="box"><p class="kicker">Keep it going</p><ul>' + J.keepGoing.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" : '<div class="box"><p class="kicker">What you do not need</p><ul>' + J.notNeeded.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>") +
       "</div>" +
-      '<p class="small print-only" style="margin-top:24px">Made with the Open Data Toolkit for Philippine LGUs, developed from Baguio City\'s model of open data governance (Aspuria, 2026, SDS 298 Field Study, UP Los Ba&ntilde;os). A self-check, not a certification. The ten questions have not yet been tested outside Baguio.</p>';
+      '<p class="small print-only" style="margin-top:24px">Made with the Open Data Readiness Toolkit for Philippine LGUs, developed from Baguio City\'s open data model (Aspuria, 2026, SDS 298 Field Study, UP Los Ba&ntilde;os). A self-check, not a certification. The ten questions have not yet been tested outside Baguio.</p>';
     return html;
   }
 
