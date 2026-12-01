@@ -149,7 +149,7 @@ footer .up{color:var(--maroon);font-weight:700}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* ---------- readiness journey ---------- */
+/* readiness journey */
 .cta-row{display:flex;gap:12px;flex-wrap:wrap}
 .btn.big{padding:16px 26px;font-size:17px;text-decoration:none;display:inline-block}
 .btn.ghost.big{background:#fff}
@@ -236,7 +236,7 @@ footer .up{color:var(--maroon);font-weight:700}
 .hero-demo{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 30px 80px -40px rgba(30,77,64,.45);transform:rotate(1.2deg)}
 @media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-demo{transform:none}}
 
-/* ---------- toolkit sections ---------- */
+/* toolkit sections */
 .gov-band{background:var(--pine);color:#fff;background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.3px);background-size:22px 22px}
 .gov-inner{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding-top:26px;padding-bottom:26px}
 .gov-text{margin:0;font-size:18px;color:#D7E8DF}
@@ -325,8 +325,8 @@ footer .up{color:var(--maroon);font-weight:700}
 
 <div class="gov-band">
   <div class="wrap gov-inner">
-    <p class="kicker" style="color:#A9CDBD;margin:0">Good governance</p>
-    <p class="gov-text">Developed with the City Government of Baguio as part of its commitment to good governance, especially <b>accountability</b> and <b>transparency</b>.</p>
+    <p class="kicker" style="color:#A9CDBD;margin:0">A building block for transparency</p>
+    <p class="gov-text">Developed with the City Government of Baguio. Open data is one of the building blocks of transparent, accountable government, and it grows stronger every time someone uses it.</p>
   </div>
 </div>
 
@@ -426,7 +426,7 @@ footer .up{color:var(--maroon);font-weight:700}
     <div>
       <p class="kicker">About the toolkit</p>
       <h2>Born in Baguio. Built for every LGU.</h2>
-      <p class="lede" style="margin-bottom:20px">The Baguio Open Data Model was co-developed with the City Government of Baguio in a 2026 field study, as part of the city's commitment to good governance, especially accountability and transparency. The city tested the model by updating its own open data portal and dashboards.</p>
+      <p class="lede" style="margin-bottom:20px">The Baguio Open Data Model was co-developed with the City Government of Baguio in a 2026 field study. It supports the city's work on transparency and accountability, as one of the building blocks that help residents and offices make better decisions together. The city tested the model by updating its own open data portal and dashboards.</p>
       <p>This toolkit shares the model, not the city's data. Anyone can use it to start their own LGU's open data journey.</p>
     </div>
     <div class="card about-card">
@@ -562,7 +562,8 @@ window.BAGUIO = {
     { file: "data_request_log_template.csv", title: "Data request log", part: "Pipeline", desc: "Track restricted-data requests and answer within 5 working days." },
     { file: "viability_checklist.csv", title: "Sustainability Viability Checklist", part: "Pipeline", desc: "Five gates before a new program or funded project is approved, and the decision rule." },
     { file: "steward_handover_checklist.csv", title: "Steward handover checklist", part: "Stewards", desc: "What a departing steward passes on within 5 working days." },
-    { file: "readiness_check.csv", title: "Ten-question readiness check", part: "Proof", desc: "The self-check on this page, with scoring." },
+    { file: "readiness_check.csv", title: "Ten-question readiness check", part: "Proof", desc: "The ten questions and what each answer scores (0, 1 or 2)." },
+    { file: "readiness_scoring.csv", title: "How the readiness check is scored", part: "Proof", desc: "Score bands for the three tiers, part scores and the fix-first rule." },
     { file: "action_library.csv", title: "Plan action library", part: "All parts", desc: "The action each question triggers when it scores 0 or 1." },
     { file: "starting_pathway_85_day.csv", title: "85-day starting pathway", part: "All parts", desc: "A sequence of first actions, with owners by role." },
     { file: "targets.csv", title: "What to measure", part: "Proof", desc: "Indicators with 85-day and 18-month targets." },
@@ -570,7 +571,7 @@ window.BAGUIO = {
   ]
 };
 
-/* ---------- Readiness journey: profile options and the action library ----------
+/* Readiness journey: profile options and the action library
    Each action is tied to one readiness question. It appears in a city's plan when
    that question scores below 2. "when" places it in the plan timeline. */
 window.BAGUIO.journey = {
@@ -655,12 +656,12 @@ window.BAGUIO.journey = {
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
   };
 
-  /* ---------- SDGs ---------- */
+  /* SDGs */
   $("sdgs").innerHTML = B.sdgs.map(function (g) {
     return '<div class="sdg"><span class="sdg-t">SDG ' + esc(g.t) + "</span><b>" + esc(g.name) + "</b><p>" + esc(g.how) + '</p><span class="small">Data: ' + esc(g.data) + "</span></div>";
   }).join("");
 
-  /* ---------- model tabs ---------- */
+  /* model tabs */
   var tabs = $("tabs"), panel = $("panel");
   tabs.innerHTML = B.components.map(function (c, i) {
     return '<button class="tab" role="tab" id="tab-' + c.id + '" aria-selected="' + (i === 0) + '" data-i="' + i + '"><span class="n">0' + (i + 1) + '</span><span class="t">' + esc(c.name) + '</span><span class="q">' + esc(c.q) + "</span></button>";
@@ -679,7 +680,7 @@ window.BAGUIO.journey = {
   });
   showPart(0);
 
-  /* ---------- portal requirements checklist ---------- */
+  /* portal requirements checklist */
   var reqState = store.get("bodm-req", B.requirements.map(function () { return false; }));
   function drawReq() {
     $("req").innerHTML = B.requirements.map(function (r, i) {
@@ -693,13 +694,13 @@ window.BAGUIO.journey = {
   $("req-reset").addEventListener("click", function () { reqState = reqState.map(function () { return false; }); store.set("bodm-req", reqState); drawReq(); });
   drawReq();
 
-  /* ---------- tiers ---------- */
+  /* tiers */
   var tierCol = ["#5FA7BF", "#3E8C6F", "#1E4D40"];
   $("tier-cards").innerHTML = B.tiers.map(function (t, i) {
     return '<div class="card tier">' + (i === 1 ? '<span class="pill up here">Where Baguio sits</span>' : "") + '<span class="lab" style="color:' + tierCol[i] + '">' + esc(t.tier) + "</span><h3>" + esc(t.name) + '</h3><p class="small" style="font-style:italic">' + esc(t.who) + "</p><ul>" + t.must.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + '</ul><p class="plat" style="color:' + tierCol[i] + '">' + esc(t.platform) + "</p></div>";
   }).join("");
 
-  /* ---------- guide ---------- */
+  /* guide */
   $("steps").innerHTML = B.replication.map(function (s, i) {
     return '<div class="step"><div class="n">' + (i + 1) + "</div><b>" + esc(s.step) + '</b><span class="w">' + esc(s.when) + "</span><p>" + esc(s.what) + "</p></div>";
   }).join("");
@@ -710,7 +711,7 @@ window.BAGUIO.journey = {
   table($("t-85"), ["days", "action", "who", "addresses"], ["Days", "Action", "Owner (by role)", "Addresses"], B.pathway85);
   table($("t-ind"), ["indicator", "d85", "m18"], ["Indicator", "After 85 days", "After 18 months"], B.indicators);
 
-  /* ---------- templates ---------- */
+  /* templates */
   $("downloads").innerHTML = B.templates.map(function (f) {
     return '<a href="data/' + f.file + '" download><div><span class="tpart">' + esc(f.part) + "</span><br><b>" + esc(f.title) + "</b><br><span>" + esc(f.desc) + '</span></div><span class="dlbtn">CSV &darr;</span></a>';
   }).join("") + '<a href="data/catalog.json" download><div><span class="tpart">Standards</span><br><b>DCAT catalog</b><br><span>A machine-readable list of every template, as an example of a metadata catalog.</span></div><span class="dlbtn">JSON &darr;</span></a>';
@@ -733,7 +734,7 @@ window.BAGUIO.journey = {
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var state = { step: 1, q: 0, name: "", type: null, portal: null, offices: null, answers: Q.map(function () { return null; }) };
 
-  /* ---------- scoring ---------- */
+  /* scoring */
   function total() { return state.answers.reduce(function (s, a) { return s + (a || 0); }, 0); }
   function tierOf(t) { return t <= 7 ? 1 : t <= 14 ? 2 : 3; }
   function partScores() {
@@ -769,7 +770,7 @@ window.BAGUIO.journey = {
     return n;
   }
 
-  /* ---------- share link ---------- */
+  /* share link */
   function encode() {
     return "#r=" + state.type + state.portal + state.offices + state.answers.join("") + (state.name.trim() ? "&n=" + encodeURIComponent(state.name.trim()) : "");
   }
@@ -785,7 +786,7 @@ window.BAGUIO.journey = {
   }
   function shareURL() { return location.href.split("#")[0] + encode(); }
 
-  /* ---------- start over ---------- */
+  /* start over */
   function restart() {
     state = { step: 1, q: 0, name: "", type: null, portal: null, offices: null, answers: Q.map(function () { return null; }) };
     try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ }
@@ -798,7 +799,7 @@ window.BAGUIO.journey = {
     card.appendChild(b);
   }
 
-  /* ---------- rendering ---------- */
+  /* rendering */
   function go(step) {
     state.step = step; render();
     var top = card.getBoundingClientRect().top + window.pageYOffset - 140;
@@ -961,7 +962,7 @@ window.BAGUIO.journey = {
     });
   }
 
-  /* ---------- start ---------- */
+  /* start */
   decode();
   render();
   window.addEventListener("hashchange", function () { if (decode()) render(); });
